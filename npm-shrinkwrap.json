@@ -10,8 +10,8 @@
       "hasInstallScript": true,
       "license": "Apache-2.0",
       "dependencies": {
-        "@balena/compose": "^8.0.4",
-        "@balena/compose-parser": "^0.2.6",
+        "@balena/compose": "8.1.0-build-profiles-support-022d230ba01f28b58ee713952223fba9cb85d7f3-1",
+        "@balena/compose-parser": "^0.3.0",
         "@balena/dockerignore": "^1.0.2",
         "@balena/env-parsing": "^1.1.8",
         "@balena/es-version": "^1.0.1",
@@ -1833,12 +1833,12 @@
       }
     },
     "node_modules/@balena/compose": {
-      "version": "8.0.4",
-      "resolved": "https://registry.npmjs.org/@balena/compose/-/compose-8.0.4.tgz",
-      "integrity": "sha512-t/hzyKSn48loBNPLwNliC74Seja6LLqJzaE8DqN7LhMNWF+Gr7X39frsJNwhc377bxs2qWRc5gDJ/+/sJg2tMw==",
+      "version": "8.1.0-build-profiles-support-022d230ba01f28b58ee713952223fba9cb85d7f3-1",
+      "resolved": "https://registry.npmjs.org/@balena/compose/-/compose-8.1.0-build-profiles-support-022d230ba01f28b58ee713952223fba9cb85d7f3-1.tgz",
+      "integrity": "sha512-bUVcquHDQWIRO9jt3qSmTy9C4gUe6J++fCuZaqe3REOd+js2nIb/nuJSVooxlLvP5E+6046CVms1/9HfnF/EQQ==",
       "license": "Apache-2.0",
       "dependencies": {
-        "@balena/compose-parser": "^0.2.5",
+        "@balena/compose-parser": "^0.3.0",
         "ajv": "^6.12.6",
         "docker-file-parser": "^1.0.7",
         "docker-progress": "^5.3.1",
@@ -1868,9 +1868,9 @@
       }
     },
     "node_modules/@balena/compose-parser": {
-      "version": "0.2.6",
-      "resolved": "https://registry.npmjs.org/@balena/compose-parser/-/compose-parser-0.2.6.tgz",
-      "integrity": "sha512-eIkD7xw9/IELDl1dg8LiL7VTAEaH4ZlVhVO6Xuq0qDSWchhV6frTHegcu0OaXR1krpiMFGV7O4sgAQ5QLaTV6Q==",
+      "version": "0.3.0",
+      "resolved": "https://registry.npmjs.org/@balena/compose-parser/-/compose-parser-0.3.0.tgz",
+      "integrity": "sha512-Q7ThmKiIhFnJVra0OGeiCXwjDzV8F6cu7CS/Bjk7VQyEyiU27x87P6lOvOOk5SE0NT71hH5QrrEgXzn0PPvd2w==",
       "hasInstallScript": true,
       "license": "Apache-2.0",
       "dependencies": {
@@ -20661,9 +20661,9 @@
       }
     },
     "node_modules/tar": {
-      "version": "7.5.15",
-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.15.tgz",
-      "integrity": "sha512-dzGK0boVlC4W5QFuQN1EFSl3bIDYsk7Tj40U6eIBnK2k/8ml7TZ5agbI5j5+qnoVcAA+rNtBml8SEiLxZpNqRQ==",
+      "version": "7.5.24",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+      "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
       "license": "BlueOak-1.0.0",
       "dependencies": {
         "@isaacs/fs-minipass": "^4.0.0",
