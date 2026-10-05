@@ -376,3 +376,38 @@ export function selectFromList<T>(
 		})),
 	});
 }
+
+export async function selectHostApplications(
+	fleet: { id: number; slug: string },
+	hostApp: string | undefined,
+): Promise<string[]> {
+	if (hostApp != null) {
+		return [hostApp];
+	}
+	const hostApps =
+		await getBalenaSdk().models.application.resolveHostApplications(fleet.id, {
+			$select: 'slug',
+		});
+	const slugs = hostApps.map((h) => h.slug);
+	if (slugs.length === 0) {
+		throw new ExpectedError(
+			`No devices of fleet ${fleet.slug} are operated by an OS application, so the OS application needs to be specified`,
+		);
+	}
+	if (slugs.length === 1) {
+		return slugs;
+	}
+	if (!process.stdin.isTTY) {
+		throw new ExpectedError(
+			`Fleet ${fleet.slug} has devices operated by more than one OS application (${slugs.join(', ')}), so the OS application needs to be specified`,
+		);
+	}
+	return await getCliForm().ask<string[]>({
+		message: `Select the OS application of fleet ${fleet.slug}`,
+		type: 'list',
+		choices: [
+			...slugs.map((slug) => ({ name: slug, value: [slug] })),
+			{ name: 'All of them', value: slugs },
+		],
+	});
+}
