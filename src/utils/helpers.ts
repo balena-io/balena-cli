@@ -505,3 +505,25 @@ export const pick = <T extends object, U extends keyof T>(
 	}
 	return result as Pick<T, U>;
 };
+
+/**
+ * Run tasks concurrently, printing the message each one resolves to (or its
+ * context, followed by its error message) in the order of the tasks. A failing
+ * task does not interrupt the others, but sets a non-zero exit code.
+ */
+export async function runConcurrently(
+	tasks: Array<{ context: string; run: () => Promise<string> }>,
+) {
+	const results = await Promise.allSettled(tasks.map(({ run }) => run()));
+	for (const [i, result] of results.entries()) {
+		if (result.status === 'fulfilled') {
+			console.info(result.value);
+		} else {
+			console.error(
+				`${tasks[i].context}: ${result.reason?.message ?? 'operation failed'}`,
+			);
+			process.exitCode = 1;
+		}
+	}
+	return results;
+}
