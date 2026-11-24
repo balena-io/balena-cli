@@ -10,7 +10,7 @@
       "hasInstallScript": true,
       "license": "Apache-2.0",
       "dependencies": {
-        "@balena/compose": "^9.0.1",
+        "@balena/compose": "^9.1.0",
         "@balena/compose-parser": "^1.4.0",
         "@balena/dockerignore": "^1.0.2",
         "@balena/env-parsing": "^1.1.8",
@@ -367,9 +367,9 @@
       }
     },
     "node_modules/@aws-sdk/client-cloudfront/node_modules/@aws-sdk/credential-provider-http": {
-      "version": "3.972.88",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.88.tgz",
-      "integrity": "sha512-92dpM3lwCyDjcDI3R+olUI2IG8R+qfUdnMQgxWZB4XM37P+N+oBaRd5xGc7uOH7FqMQY03XsrVKQeuWbPfIrKg==",
+      "version": "3.972.89",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.89.tgz",
+      "integrity": "sha512-vxYNKrLdpHz7PF6grBBAC9QIC5bK7sP7/SFdx0PewJwbQbjpjiR/JuNDzXQQr+ix9Pb5ABRm6HcO68Vu401JuQ==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
@@ -386,15 +386,15 @@
       }
     },
     "node_modules/@aws-sdk/client-cloudfront/node_modules/@aws-sdk/credential-provider-ini": {
-      "version": "3.973.32",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.32.tgz",
-      "integrity": "sha512-MdIAf70d701Hj04Yo7AKqI1RfjTW5dFf+tEvUirYFMbs3NRHWiwqQj/C9wGFptZtmX+z/c57H3gQfzTt5Bsn8A==",
+      "version": "3.973.33",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.33.tgz",
+      "integrity": "sha512-5h3d9kIhkUBWgzOMcmDSpnPxOKVWivwrdJe2K4E7D7n5sSJsYuBFkK6D5m2/KBnPpfcqYc/HIYfeRpQDFGVnOg==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
         "@aws-sdk/core": "^3.981.2",
         "@aws-sdk/credential-provider-env": "^3.972.86",
-        "@aws-sdk/credential-provider-http": "^3.972.88",
+        "@aws-sdk/credential-provider-http": "^3.972.89",
         "@aws-sdk/credential-provider-login": "^3.972.94",
         "@aws-sdk/credential-provider-process": "^3.972.86",
         "@aws-sdk/credential-provider-sso": "^3.973.30",
@@ -429,15 +429,15 @@
       }
     },
     "node_modules/@aws-sdk/client-cloudfront/node_modules/@aws-sdk/credential-provider-node": {
-      "version": "3.972.99",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.99.tgz",
-      "integrity": "sha512-AgS2qV8P9XmT4M44LfGcFtKbbt/yLgBydETKxPvqN9y7gMnKYv8GY+QfH7JsNvu6eQgDl600uAjvzC6K7ilkJQ==",
+      "version": "3.972.100",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.100.tgz",
+      "integrity": "sha512-7VCE4tJSre4xuC1M77AleZv0MPwQh/KfvozgYEbfqKAbfMhUYATRv011NZgqVn4Mf+4NeVZJ0NC3Ci8OagwHrg==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
         "@aws-sdk/credential-provider-env": "^3.972.86",
-        "@aws-sdk/credential-provider-http": "^3.972.88",
-        "@aws-sdk/credential-provider-ini": "^3.973.32",
+        "@aws-sdk/credential-provider-http": "^3.972.89",
+        "@aws-sdk/credential-provider-ini": "^3.973.33",
         "@aws-sdk/credential-provider-process": "^3.972.86",
         "@aws-sdk/credential-provider-sso": "^3.973.30",
         "@aws-sdk/credential-provider-web-identity": "^3.972.92",
@@ -628,9 +628,9 @@
       }
     },
     "node_modules/@aws-sdk/client-s3/node_modules/@aws-sdk/credential-provider-http": {
-      "version": "3.972.88",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.88.tgz",
-      "integrity": "sha512-92dpM3lwCyDjcDI3R+olUI2IG8R+qfUdnMQgxWZB4XM37P+N+oBaRd5xGc7uOH7FqMQY03XsrVKQeuWbPfIrKg==",
+      "version": "3.972.89",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-http/-/credential-provider-http-3.972.89.tgz",
+      "integrity": "sha512-vxYNKrLdpHz7PF6grBBAC9QIC5bK7sP7/SFdx0PewJwbQbjpjiR/JuNDzXQQr+ix9Pb5ABRm6HcO68Vu401JuQ==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
@@ -647,15 +647,15 @@
       }
     },
     "node_modules/@aws-sdk/client-s3/node_modules/@aws-sdk/credential-provider-ini": {
-      "version": "3.973.32",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.32.tgz",
-      "integrity": "sha512-MdIAf70d701Hj04Yo7AKqI1RfjTW5dFf+tEvUirYFMbs3NRHWiwqQj/C9wGFptZtmX+z/c57H3gQfzTt5Bsn8A==",
+      "version": "3.973.33",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-ini/-/credential-provider-ini-3.973.33.tgz",
+      "integrity": "sha512-5h3d9kIhkUBWgzOMcmDSpnPxOKVWivwrdJe2K4E7D7n5sSJsYuBFkK6D5m2/KBnPpfcqYc/HIYfeRpQDFGVnOg==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
         "@aws-sdk/core": "^3.981.2",
         "@aws-sdk/credential-provider-env": "^3.972.86",
-        "@aws-sdk/credential-provider-http": "^3.972.88",
+        "@aws-sdk/credential-provider-http": "^3.972.89",
         "@aws-sdk/credential-provider-login": "^3.972.94",
         "@aws-sdk/credential-provider-process": "^3.972.86",
         "@aws-sdk/credential-provider-sso": "^3.973.30",
@@ -690,15 +690,15 @@
       }
     },
     "node_modules/@aws-sdk/client-s3/node_modules/@aws-sdk/credential-provider-node": {
-      "version": "3.972.99",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.99.tgz",
-      "integrity": "sha512-AgS2qV8P9XmT4M44LfGcFtKbbt/yLgBydETKxPvqN9y7gMnKYv8GY+QfH7JsNvu6eQgDl600uAjvzC6K7ilkJQ==",
+      "version": "3.972.100",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/credential-provider-node/-/credential-provider-node-3.972.100.tgz",
+      "integrity": "sha512-7VCE4tJSre4xuC1M77AleZv0MPwQh/KfvozgYEbfqKAbfMhUYATRv011NZgqVn4Mf+4NeVZJ0NC3Ci8OagwHrg==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
         "@aws-sdk/credential-provider-env": "^3.972.86",
-        "@aws-sdk/credential-provider-http": "^3.972.88",
-        "@aws-sdk/credential-provider-ini": "^3.973.32",
+        "@aws-sdk/credential-provider-http": "^3.972.89",
+        "@aws-sdk/credential-provider-ini": "^3.973.33",
         "@aws-sdk/credential-provider-process": "^3.972.86",
         "@aws-sdk/credential-provider-sso": "^3.973.30",
         "@aws-sdk/credential-provider-web-identity": "^3.972.92",
@@ -1833,9 +1833,9 @@
       }
     },
     "node_modules/@balena/compose": {
-      "version": "9.0.1",
-      "resolved": "https://registry.npmjs.org/@balena/compose/-/compose-9.0.1.tgz",
-      "integrity": "sha512-cj3mabEFGwHn62WW8yJUKAI5Dxj+6QiLod73lxvjOFp8mMTIpMFHFLdim/8E5kJbzFdezWU+lNXH19IlZrF9Wg==",
+      "version": "9.2.1",
+      "resolved": "https://registry.npmjs.org/@balena/compose/-/compose-9.2.1.tgz",
+      "integrity": "sha512-sN6tJFZFLZgtK0xPMvH4jdOLieQsVT1ioTocivoGhf26DbcNYn/4InLn2GjD6MWUmFHIYIqJ37M/xlQmqY+zug==",
       "license": "Apache-2.0",
       "dependencies": {
         "@balena/compose-parser": "^1.1.0",
@@ -12495,9 +12495,9 @@
       }
     },
     "node_modules/globals": {
-      "version": "17.14.0",
-      "resolved": "https://registry.npmjs.org/globals/-/globals-17.14.0.tgz",
-      "integrity": "sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==",
+      "version": "17.15.0",
+      "resolved": "https://registry.npmjs.org/globals/-/globals-17.15.0.tgz",
+      "integrity": "sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==",
       "dev": true,
       "license": "MIT",
       "engines": {
@@ -20663,9 +20663,9 @@
       }
     },
     "node_modules/tar": {
-      "version": "7.5.23",
-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.23.tgz",
-      "integrity": "sha512-lkukzdoGngZHJZXxW4S/E4Fp9ghTDlyZXrQGRNoJ/LXvDKcXUTq2sg5yQe74po7Voea6n/IN09+wE/QvJMiifA==",
+      "version": "7.5.24",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+      "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
       "license": "BlueOak-1.0.0",
       "dependencies": {
         "@isaacs/fs-minipass": "^4.0.0",
