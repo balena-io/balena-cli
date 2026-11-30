@@ -1,4 +1,701 @@
 - commits:
+    - subject: Update balena-sdk to deduplicate balena-errors
+      hash: c16a143ed901dc61a2c95120a0f4b011b7878318
+      body: |
+        Update balena-sdk from 23.1.13 to 23.2.32
+      footer:
+        Change-type: patch
+        change-type: patch
+        See: https://balena.fibery.io/Work/Project/2931
+        see: https://balena.fibery.io/Work/Project/2931
+      author: Thodoris Greasidis
+      nested:
+        - commits:
+            - subject: Update dependency chai to v6
+              hash: e971fcb10a87fe8ad3b94f4f22f6400e2097ce34
+              body: |
+                Update chai from 5.3.3 to 6.3.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.32
+          title: ""
+          date: 2026-11-26T10:42:29.635Z
+        - commits:
+            - subject: Address chai change to pure ESM
+              hash: 327b243b89772b591ec99104c60546f6305509b8
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+            - subject: Remove mjs from lintstagedrc
+              hash: c3fbe49e4632b7320013a83a4982a02cb84f2da4
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+            - subject: "tsconfig.dev: Switch `module` to `node20`"
+              hash: 1f329549906e5947bd0868b783a41e6469b47fc2
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+            - subject: Update dependency chai to v5
+              hash: 84bf9061cca863c1292461ab8089ef8a446cca2a
+              body: |
+                Update chai from 4.5.0 to 5.3.3
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.31
+          title: ""
+          date: 2026-11-26T09:12:43.511Z
+        - commits:
+            - subject: Update dependency dotenv to v18
+              hash: f82193b2dd68c67c5cccc825b2bdf828d532fccb
+              body: |
+                Update dotenv from 17.4.2 to 18.0.10
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.30
+          title: ""
+          date: 2026-11-25T00:33:40.061Z
+        - commits:
+            - subject: Update dependency flowzonify to v0.4.23
+              hash: 84a1d48e3411551bc78d93eb0d053458dd06a7ce
+              body: |
+                Update flowzonify from 0.0.0 to 0.4.23
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.29
+          title: ""
+          date: 2026-11-24T20:59:47.233Z
+        - commits:
+            - subject: Deprecate device.startOsUpdate() in favor of pinToOsRelease()
+              hash: 0194aa2d80e04eb187177c565b36ce91a6a1137d
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Ken Bannister <kb2ma@runbox.com>
+                signed-off-by: Ken Bannister <kb2ma@runbox.com>
+              author: Ken Bannister
+              nested: []
+            - subject: Mark device.pinToOsRelease() as the preferred way for an OS update
+              hash: 026abe897485505aeec92756cbd45e6669efe729
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Ken Bannister <kb2ma@runbox.com>
+                signed-off-by: Ken Bannister <kb2ma@runbox.com>
+              author: Ken Bannister
+              nested: []
+          version: balena-sdk-23.2.28
+          title: ""
+          date: 2026-11-22T14:13:37.261Z
+        - commits:
+            - subject: Update dependency @types/sinon to v22
+              hash: 682c7a644c0404924a40f283404f085ab7080c42
+              body: |
+                Update @types/sinon from 21.0.1 to 22.0.2
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.27
+          title: ""
+          date: 2026-11-19T22:34:16.194Z
+        - commits:
+            - subject: Update v7 model
+              hash: b7b6fac444855b1cb0cf808970457030efd639d1
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Andrea Rosci
+              nested: []
+          version: balena-sdk-23.2.26
+          title: ""
+          date: 2026-11-19T16:56:09.690Z
+        - commits:
+            - subject: Fix membership role lookup to only match default roles
+              hash: a74aeb2e3e312ac95a0c4abcf05de058b1d10204
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Andrea Rosci
+              nested: []
+          version: balena-sdk-23.2.25
+          title: ""
+          date: 2026-11-18T11:39:38.521Z
+        - commits:
+            - subject: Update @balena/lint to v11
+              hash: dd3701974b4386a980ad5b0c32535efac98a0045
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.24
+          title: ""
+          date: 2026-11-12T00:37:56.491Z
+        - commits:
+            - subject: Remove eslint.config.js in favor of @balena/lint's default
+              hash: 2520d2d9ce48acfe6157bdf5b805365f3d1d6dfb
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.23
+          title: ""
+          date: 2026-11-11T16:56:46.552Z
+        - commits:
+            - subject: Add explicit dev-dependency for es-toolkit
+              hash: 52f56c114da2e189a516fa68c85c56179ac8a35d
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.22
+          title: ""
+          date: 2026-11-11T15:31:01.146Z
+        - commits:
+            - subject: Replace lodash with es-toolkit
+              hash: 4e6966aefa2400737215f8ae48b449833e5177d5
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.21
+          title: ""
+          date: 2026-11-10T08:49:29.859Z
+        - commits:
+            - subject: Update dependency rindle to v3
+              hash: 58d25547a0f212c1a078998751276df088d63269
+              body: |
+                Update rindle from 2.0.0 to 3.0.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.20
+          title: ""
+          date: 2026-11-05T20:44:56.079Z
+        - commits:
+            - subject: Update dependency webpack-bundle-analyzer to v5
+              hash: f00836c81fa0c83226520cf7e79421bbb98d52ea
+              body: |
+                Update webpack-bundle-analyzer from 4.10.2 to 5.4.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.19
+          title: ""
+          date: 2026-11-05T16:16:19.127Z
+        - commits:
+            - subject: Fix SBOM generation
+              hash: baca51172fa1b9267a25be5771628637bb29d3a1
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.18
+          title: ""
+          date: 2026-11-03T12:50:48.355Z
+        - commits:
+            - subject: Fix lint breaking change
+              hash: 0aa4aa463ec9247c1031d6f9be8030405b0555fe
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.17
+          title: ""
+          date: 2026-10-30T18:00:25.195Z
+        - commits:
+            - subject: Update the release asset tests for unknown ids to a higher value
+              hash: d250e16434896188511e13359cdcc1a4beb9c6f9
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Thodoris Greasidis
+              nested: []
+            - subject: "typings: Add the user_profile.has_responded_to_profile field"
+              hash: 24d17405f4b340e80e68def34b4ca96bab8d67b2
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                See: https://balena.fibery.io/Work/Project/3004
+                see: https://balena.fibery.io/Work/Project/3004
+              author: Thodoris Greasidis
+              nested: []
+          version: balena-sdk-23.2.16
+          title: ""
+          date: 2026-10-07T11:01:40.191Z
+        - commits:
+            - subject: Update actions/setup-node action to v7
+              hash: 2c3efa94906c0474e44fcb4fec4d41f4928df1a5
+              body: |
+                Update actions/setup-node from 6.5.0 to 7.0.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.15
+          title: ""
+          date: 2026-08-12T22:30:46.005Z
+        - commits:
+            - subject: Update dependency rindle to v2
+              hash: 01e8122b989bbfaca4af4f1feacd4fca9bb9b06c
+              body: |
+                Update rindle from 1.3.6 to 2.0.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.14
+          title: ""
+          date: 2026-07-28T12:36:44.807Z
+        - commits:
+            - subject: Pin dependencies
+              hash: ff8e485597b37bbb4c12aa3adcecee2c297a46dc
+              body: |
+                Update @types/chai
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.13
+          title: ""
+          date: 2026-07-22T07:08:01.225Z
+        - commits:
+            - subject: Update dependency webpack-cli to v7
+              hash: d92cc3dd4e913fbc3ef14826becb417b43850401
+              body: |
+                Update webpack-cli from 6.0.1 to 7.1.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.12
+          title: ""
+          date: 2026-07-01T18:33:50.409Z
+        - commits:
+            - subject: Update tests after API's switch from is_online to is_connected_to_vpn
+              hash: 1cad40aaafb636f758949f7ff733648593fef49f
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                See: https://github.com/balena-io/balena-api/pull/6502
+                see: https://github.com/balena-io/balena-api/pull/6502
+              author: Thodoris Greasidis
+              nested: []
+          version: balena-sdk-23.2.11
+          title: ""
+          date: 2026-07-01T14:06:54.809Z
+        - commits:
+            - subject: Switch from custom `Dictionary` type to built in `Record` typing
+              hash: b0b5cfcfda316993248df1b659451f06e1b850f0
+              body: >
+                This reduces the number of custom typings we maintain/need to
+                know
+
+                about
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Pagan Gazzard
+              nested: []
+          version: balena-sdk-23.2.10
+          title: ""
+          date: 2026-06-16T16:28:32.144Z
+        - commits:
+            - subject: Update dependency sinon to v22
+              hash: aed3e81aad9411da254f71a46a31430537ab75bb
+              body: |
+                Update sinon from 21.1.2 to 22.0.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.9
+          title: ""
+          date: 2026-06-15T02:51:10.662Z
+        - commits:
+            - subject: Update dependency lint-staged to v17
+              hash: 1803178c9b002275d4480cca94d32bcb4f778abe
+              body: |
+                Update lint-staged from 16.4.0 to 17.0.7
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.8
+          title: ""
+          date: 2026-06-15T02:19:07.913Z
+        - commits:
+            - subject: Update balena-auth to deduplicate balena-errors
+              hash: ff9c7adbc610dc3c0ff3b3ec775b752b6b1fcb32
+              body: |
+                Update balena-auth from 6.0.1 to 6.1.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Thodoris Greasidis
+              nested:
+                - commits:
+                    - subject: Update devDependencies
+                      hash: 4fcd80d74fe32566ef9749d04ca811595d318355
+                      body: ""
+                      footer:
+                        Change-type: patch
+                        change-type: patch
+                      author: Thodoris Greasidis
+                      nested: []
+                    - subject: Update balena-settings-storage from 8.1.0 to 9.0.0
+                      hash: c0c40c48aed7040d413aec1d39b4dbc1928751f5
+                      body: |
+                        Update balena-settings-storage from 8.1.0 to 9.0.0
+                      footer:
+                        Change-type: patch
+                        change-type: patch
+                      author: Thodoris Greasidis
+                      nested:
+                        - commits:
+                            - subject: Update balena-errors to v5.0.0
+                              hash: 9d26eca1199fe7d2c545c909259a0a585ed4053e
+                              body: ""
+                              footer:
+                                Change-type: patch
+                                change-type: patch
+                              author: Thodoris Greasidis
+                            - subject: Move the sources from lib to src
+                              hash: eae2777ab5498d0e7d86e3207e6c64d09ef464e9
+                              body: ""
+                              footer:
+                                Change-type: patch
+                                change-type: patch
+                              author: Thodoris Greasidis
+                            - subject: Drop appveyor config
+                              hash: 204fe26c56d96b9f46b256020bd9620fbd756449
+                              body: ""
+                              footer:
+                                Change-type: patch
+                                change-type: patch
+                              author: Thodoris Greasidis
+                            - subject: Target es2019 runtimes
+                              hash: cb8a1450010f40852e0acb82087fccfb22722623
+                              body: ""
+                              footer:
+                                Change-type: major
+                                change-type: major
+                              author: Thodoris Greasidis
+                            - subject: Drop support for node < 18
+                              hash: 8cf8e71621becc2fce6877b32e9e1971ad8ca677
+                              body: ""
+                              footer:
+                                Change-type: major
+                                change-type: major
+                              author: Thodoris Greasidis
+                          version: balena-settings-storage-9.0.0
+                          title: ""
+                          date: 2026-06-10T08:00:45.024Z
+                        - commits:
+                            - subject: Export error types for users to be able to use `instanceof` with
+                              hash: 88a0de48cd1c7d24e4dee443e8c2f756b1083b82
+                              body: ""
+                              footer:
+                                Change-type: minor
+                                change-type: minor
+                              author: Pagan Gazzard
+                          version: balena-settings-storage-8.2.0
+                          title: ""
+                          date: 2026-03-24T18:12:32.564Z
+                        - commits:
+                            - subject: Update jsdoc-to-markdown to 9.x
+                              hash: dcdd0453912e0593b9d6831cbd9d4e887c3b28eb
+                              body: ""
+                              footer:
+                                Change-type: patch
+                                change-type: patch
+                              author: Pagan Gazzard
+                            - subject: Update @balena/lint to 9.x
+                              hash: d545cc7c93552a15c2b0f901370d59fc0ece2a0a
+                              body: ""
+                              footer:
+                                Change-type: patch
+                                change-type: patch
+                              author: Pagan Gazzard
+                            - subject: "Add id-token: write permission for NPM OIDC publishing"
+                              hash: d21373321d996de37171b4e49f30afd1032afeba
+                              body: ""
+                              footer:
+                                Change-type: patch
+                                change-type: patch
+                                Signed-off-by: Kyle Harding <kyle@balena.io>
+                                signed-off-by: Kyle Harding <kyle@balena.io>
+                              author: Kyle Harding
+                          version: balena-settings-storage-8.1.1
+                          title: ""
+                          date: 2026-03-12T20:52:36.676Z
+                    - subject: Update balena-errors to v5.0.0
+                      hash: b087be233731444aaa1cc19b99e3676764ba4f7e
+                      body: ""
+                      footer:
+                        Change-type: patch
+                        change-type: patch
+                      author: Thodoris Greasidis
+                      nested: []
+                  version: balena-auth-6.1.1
+                  title: ""
+                  date: 2026-06-10T08:14:04.771Z
+                - commits:
+                    - subject: "Add id-token: write permission for NPM OIDC publishing"
+                      hash: 5a41fa48281c4f623902d5ddcbb9b7db06af80e6
+                      body: ""
+                      footer:
+                        Change-type: patch
+                        change-type: patch
+                      author: Pagan Gazzard
+                      nested: []
+                    - subject: Export error types for users to be able to use `instanceof` with
+                      hash: 5b54ef6cb012087f8e84a23f9dbc70a34aae5c1a
+                      body: ""
+                      footer:
+                        Change-type: minor
+                        change-type: minor
+                      author: Pagan Gazzard
+                      nested: []
+                  version: balena-auth-6.1.0
+                  title: ""
+                  date: 2026-03-24T23:02:28.390Z
+          version: balena-sdk-23.2.7
+          title: ""
+          date: 2026-06-10T09:04:56.873Z
+        - commits:
+            - subject: Rename .linstagedrc to .lintstagedrc.json
+              hash: 7bb797e0d3eb3957a83181269a6883cad6a97fd7
+              body: |
+                In preparation for lint-staged v17 which recommends this rename
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: joshbwlng
+              nested: []
+          version: balena-sdk-23.2.6
+          title: ""
+          date: 2026-06-10T07:47:35.792Z
+        - commits:
+            - subject: Update dependency rimraf to v6
+              hash: 59b42e1ef75bc63b547f480abc3436807696b513
+              body: |
+                Update rimraf from 5.0.10 to 6.1.3
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.5
+          title: ""
+          date: 2026-06-10T05:45:04.805Z
+        - commits:
+            - subject: Update dependency balena-errors to v5
+              hash: 64a094faafd97b905735a253d9b2b462b8afb7da
+              body: |
+                Update balena-errors from 4.9.0 to 5.0.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.4
+          title: ""
+          date: 2026-06-10T01:56:15.303Z
+        - commits:
+            - subject: Update GitHub Actions to 48b55a0
+              hash: 0f04cc3e1f54492023b73f958f8531832b57c4e2
+              body: |
+                Update actions/setup-node
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.2.3
+          title: ""
+          date: 2026-06-08T09:46:44.894Z
+        - commits:
+            - subject: Generate documentation as separate pages for the docs
+              hash: 7638c4b2fa7d98e9bcc35fb689cef2c2eed1a3fa
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.2
+          title: ""
+          date: 2026-06-03T20:25:40.462Z
+        - commits:
+            - subject: Fix failing tests per recent API changes
+              hash: a18147a02c795062e04c46f9d129b2e4157e7c99
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Relates-to: https://github.com/balena-io/open-balena-api/pull/1607
+                relates-to: https://github.com/balena-io/open-balena-api/pull/1607
+              author: Matthew Yarmolinsky
+              nested: []
+            - subject: Remove deprecation policy in favor of moving it to the product docs
+              hash: 213c52189becb473075460362ba249fc77a93e11
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.2.1
+          title: ""
+          date: 2026-06-02T16:58:04.507Z
+        - commits:
+            - subject: Remove unnecessary type assertions
+              hash: 9871c5fc03fe519b180bae8905d1d4f2a69d33aa
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Andrea Rosci
+              nested: []
+            - subject: Add team membership model
+              hash: fff89045b417118b8c21185eef07d4ba9f42095d
+              body: ""
+              footer:
+                Change-type: minor
+                change-type: minor
+              author: Andrea Rosci
+              nested: []
+          version: balena-sdk-23.2.0
+          title: ""
+          date: 2026-04-23T14:04:27.067Z
+        - commits:
+            - subject: "devices: Add downgrade checks to startOsUpdate & pinToOsRelease for
+                rolling to ESR OS updates"
+              hash: 8a73da2e4aad868223926574e7bf69752d7fd12b
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                See: https://balena.fibery.io/Work/Project/1704
+                see: https://balena.fibery.io/Work/Project/1704
+              author: Thodoris Greasidis
+              nested: []
+          version: balena-sdk-23.1.18
+          title: ""
+          date: 2026-04-21T08:48:39.775Z
+        - commits:
+            - subject: Update TypeScript to 6.0.2
+              hash: faaa9e61b6d90180ee22ebc8846157039ee922f6
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Thodoris Greasidis
+              nested: []
+          version: balena-sdk-23.1.17
+          title: ""
+          date: 2026-03-31T13:00:07.523Z
+        - commits:
+            - subject: Update actions/setup-node digest to 53b8394
+              hash: 94605cb33eccfa177dda2563e4202f267e3cad5e
+              body: |
+                Update actions/setup-node
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-sdk-23.1.16
+          title: ""
+          date: 2026-03-24T18:36:23.088Z
+        - commits:
+            - subject: Drop chai-samsam from the devDependencies
+              hash: 4afd2f1bdd476e65e5b8f346a0fe0cff84f77e20
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Thodoris Greasidis
+              nested: []
+          version: balena-sdk-23.1.15
+          title: ""
+          date: 2026-03-24T13:22:14.466Z
+        - commits:
+            - subject: Run `npm run docs`
+              hash: 34ba6d0dd598f3cf030fce90d680e789d72a6a91
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+            - subject: Update docs script to alphabetize content
+              hash: 8332018498f77b919a4176cdf4d640efd1c66a06
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Matthew Yarmolinsky
+              nested: []
+          version: balena-sdk-23.1.14
+          title: ""
+          date: 2026-03-23T16:11:52.275Z
+  version: 25.2.46
+  title: ""
+  date: 2026-11-30T14:22:00.763Z
+- commits:
     - subject: Update balena-preload to v19.0.6
       hash: 3e263521a801d180ae2468ee17aee4af6f299023
       body: ""
