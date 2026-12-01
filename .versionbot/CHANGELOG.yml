@@ -1,4 +1,33 @@
 - commits:
+    - subject: "dockerode: drop unsupported `force` flag"
+      hash: ba2db977b1df3e3c94f50b29634168d5c3f82043
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+    - subject: Update docker-progress to ^5.4.28
+      hash: c878c17212214471865fd13882890607b0a34dbd
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+    - subject: Update dependency @types/dockerode to v4
+      hash: 753195a8794182ba029a84d214a3d2e222fc1e2a
+      body: |
+        Update @types/dockerode from 3.3.23 to 4.0.2
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 25.3.1
+  title: ""
+  date: 2026-12-01T14:41:10.665Z
+- commits:
     - subject: "organization create: Add support for accepting the MSA"
       hash: e16a2019e03eb500551c25e39e471a546499910d
       body: ""
