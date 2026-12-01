@@ -1,4 +1,52 @@
 - commits:
+    - subject: "organization create: Add support for accepting the MSA"
+      hash: e16a2019e03eb500551c25e39e471a546499910d
+      body: ""
+      footer:
+        Change-type: minor
+        change-type: minor
+        See: https://github.com/balena-io/balena-api/pull/6914
+        see: https://github.com/balena-io/balena-api/pull/6914
+      author: Thodoris Greasidis
+      nested: []
+    - subject: Update balena-sdk to 23.3.0
+      hash: 22dad39caf43c207120de72d2e307306612c9c91
+      body: |
+        Update balena-sdk from 23.2.32 to 23.3.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Thodoris Greasidis
+      nested:
+        - commits:
+            - subject: "organization.create: Add docs for the
+                accepted_current__service_agreement parameter"
+              hash: 30cfb362cd79b53faf8f48bf6d3ddc57fae6e780
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Thodoris Greasidis
+              nested: []
+            - subject: Add typings for the service_agreement resource
+              hash: e7938cab3978cd273a4ca2a4729fe45ca881b835
+              body: ""
+              footer:
+                Depends-on: https://github.com/balena-io/balena-api/pull/6914
+                depends-on: https://github.com/balena-io/balena-api/pull/6914
+                Change-type: minor
+                change-type: minor
+                See: https://balena.fibery.io/Work/Project/2931
+                see: https://balena.fibery.io/Work/Project/2931
+              author: Thodoris Greasidis
+              nested: []
+          version: balena-sdk-23.3.0
+          title: ""
+          date: 2026-11-30T13:40:55.011Z
+  version: 25.3.0
+  title: ""
+  date: 2026-12-01T08:56:45.306Z
+- commits:
     - subject: Update balena-sdk to deduplicate balena-errors
       hash: c16a143ed901dc61a2c95120a0f4b011b7878318
       body: |
