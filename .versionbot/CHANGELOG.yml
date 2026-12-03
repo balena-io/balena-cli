@@ -1,4 +1,16 @@
 - commits:
+    - subject: Update oclif patch to current version
+      hash: 3d9a987f666a81f0e6a218f405b5d022836bda80
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Otavio Jacobi
+      nested: []
+  version: 25.3.2
+  title: ""
+  date: 2026-12-03T22:36:02.801Z
+- commits:
     - subject: "dockerode: drop unsupported `force` flag"
       hash: ba2db977b1df3e3c94f50b29634168d5c3f82043
       body: ""
