@@ -919,6 +919,20 @@ describe('balena push: compose file errors', function () {
 		);
 	});
 
+	it('should refuse a compose file that uses profiles', async () => {
+		await expectComposeError(
+			[
+				'services:',
+				'  service1:',
+				'    build: ./service1',
+				'  debug:',
+				'    build: ./service1',
+				'    profiles: [dev]',
+			].join('\n'),
+			'uses profiles (services: debug),',
+		);
+	});
+
 	it('should report a compose file the parser rejects as an expected error', async () => {
 		await expectComposeError(
 			await fs.readFile(path.join(rejectionsPath, 'secrets.yml'), 'utf8'),

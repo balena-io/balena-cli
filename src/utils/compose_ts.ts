@@ -198,6 +198,25 @@ export async function loadProject(
 }
 
 /**
+ * Refuse a composition whose services set compose `profiles`. The API sends a
+ * service to every device unless its image has profiles registered, which the
+ * CLI doesn't do yet.
+ */
+export function refuseProfiles(
+	composition: Composition,
+	command: 'push' | 'deploy',
+): void {
+	const profiledServices = Object.entries(composition.services)
+		.filter(([, service]) => (service.profiles ?? []).length > 0)
+		.map(([name]) => name);
+	if (profiledServices.length > 0) {
+		throw new ExpectedError(stripIndent`
+			Error: the compose file uses profiles (services: ${profiledServices.join(', ')}),
+			which balena ${command} does not support yet.`);
+	}
+}
+
+/**
  * Resolve the project's compose file for upload. `balena push` used to send it
  * as written; since the builder's /v4 endpoint the CLI parses it here, where
  * the shell environment and secondary files are, and uploads one self-contained
@@ -224,6 +243,7 @@ export async function loadComposeFileForUpload(projectPath: string): Promise<
 		return undefined;
 	}
 	const composition = await parseComposePaths(composePath);
+	refuseProfiles(composition, 'push');
 	const { serialize, ComposeError } = await import('@balena/compose-parser');
 	let serializedComposition: string;
 	try {
