@@ -159,7 +159,7 @@ const uploadImage = async function (
 	return uploadToPromise(uploadRequest, logger);
 };
 
-const uploadLogs = async function (
+export const uploadLogs = async function (
 	logs: string,
 	token: string,
 	url: string,
@@ -174,7 +174,7 @@ const uploadLogs = async function (
 			headers: {
 				Authorization: `Bearer ${token}`,
 			},
-			body: Buffer.from(logs),
+			json: Buffer.from(logs),
 			responseType: 'json',
 			throwHttpErrors: false,
 		},
@@ -225,7 +225,20 @@ export const deployLegacy = async function (
 
 	if (shouldUploadLogs) {
 		logger.logInfo('Uploading logs...');
-		await uploadLogs(logs, token, url, buildId, username, appName);
+		const { statusCode } = await uploadLogs(
+			logs,
+			token,
+			url,
+			buildId,
+			username,
+			appName,
+		);
+		// The image is already uploaded, so a failed log upload only warns
+		if (statusCode < 200 || statusCode >= 300) {
+			logger.logWarn(
+				`Failed to upload build logs (HTTP status code ${statusCode})`,
+			);
+		}
 	}
 
 	return buildId;
