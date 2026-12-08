@@ -1,4 +1,32 @@
 - commits:
+    - subject: Deduplicate npm-shrinkwrap.json
+      hash: ef938c85e30fc8b0f56d2ffba1cf2c6f57b98a67
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: joshbwlng
+      nested: []
+    - subject: "deploy: Fix build log upload to legacy fleets"
+      hash: 5dbf4255e08d402a70236af72689199b13f3d9ba
+      body: |
+        Send build logs with got's `json` option instead of `body`. The logs are
+        now sent as a JSON-serialised Buffer with `Content-Type:
+        application/json`, which is the format used before v22.0.4.
+
+        Check the status code of the log upload response, and log a warning
+        when the upload fails. The deploy does not fail.
+
+        Add a test for the log upload request.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: joshbwlng
+      nested: []
+  version: 25.3.3
+  title: ""
+  date: 2026-12-08T11:19:34.598Z
+- commits:
     - subject: Update oclif patch to current version
       hash: 3d9a987f666a81f0e6a218f405b5d022836bda80
       body: ""
