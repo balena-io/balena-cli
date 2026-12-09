@@ -1,4 +1,16 @@
 - commits:
+    - subject: Use crypto.randomBytes instead of deprecated pseudoRandomBytes
+      hash: 8fb7063c471e53b7a51b8de1a5797b1c615ddd73
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Ofri Peretz
+      nested: []
+  version: 26.0.1
+  title: ""
+  date: 2026-12-09T14:58:11.994Z
+- commits:
     - subject: Refuse compose files that use profiles in push and deploy
       hash: 13195be221423eb11201f476fb7b5eb09a861775
       body: |
