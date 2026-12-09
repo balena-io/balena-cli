@@ -236,8 +236,11 @@ ${dockerignoreHelp}
 		const _ = await import('lodash');
 		const doodles = await import('resin-doodles');
 		const sdk = getBalenaSdk();
-		const { deployProject: $deployProject, loadProject } =
-			await import('../../utils/compose_ts');
+		const {
+			deployProject: $deployProject,
+			loadProject,
+			refuseProfiles,
+		} = await import('../../utils/compose_ts');
 
 		const appType = opts.app.application_type[0];
 
@@ -253,6 +256,7 @@ ${dockerignoreHelp}
 					'Target fleet does not support multiple containers. Aborting!',
 				);
 			}
+			refuseProfiles(project.composition, 'deploy');
 
 			// find which services use images that already exist locally
 			let servicesToSkip: string[] = await Promise.all(

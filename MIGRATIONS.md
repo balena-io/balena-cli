@@ -1,3 +1,52 @@
+## Migrating to balena CLI v26
+
+balena CLI v26 changes how `balena push` handles compose files, and applies
+stricter compose file validation to `balena push`, `balena build` and
+`balena deploy`.
+
+---
+
+### `balena push` resolves the compose file before upload
+
+The compose file is now resolved on your machine before upload:
+
+* Variables are interpolated from your shell environment and the project's `.env` file. Variables set in your shell take precedence over `.env`. `.env` is only used to fill in `${VAR}` references and valueless `environment` entries in the compose file. Its variables are not added to a service's environment by themselves; use `environment` or `env_file` for that.
+* Secondary file fields such as `env_file`, `label_file`, `include` and `extends.file` are folded into a single self-contained compose file. Only that resolved file is uploaded in place of your own `docker-compose.yml`, and the release is created from it.
+* The resolved values, including the contents of any `env_file` or `label_file`, are uploaded and stored with the release.
+
+---
+
+### Compose fields that are now rejected
+
+The following fields were previously accepted with the warning `uses compose fields that may not be supported on legacy Supervisor versions`. No Supervisor supports them yet, so they are now rejected with `service uses compose fields that no Supervisor supports yet`:
+
+* `cgroup`, `cpu_rt_runtime`, `cpu_rt_period`, `cpus`, `device_cgroup_rules` and `uts`
+* `pid: service:<name>`
+* `healthcheck.start_interval`
+* `ipv6_address`, `mac_address`, `driver_opts`, `gw_priority` and `priority` on a service's network
+
+The following fields are now rejected outright with `service.<field> is not allowed`:
+
+* `attach`, `post_start` and `pre_stop`, which were previously accepted with the same warning as above
+* `volumes_from`, for any value. Previously only `container:<id>` references were rejected.
+* `models` and `provider`
+
+The following are also rejected:
+
+* `interface_name` on a service's network
+* A port that sets a host IP without a host port, such as `127.0.0.1::80`
+
+Remove these fields from your compose file to build and deploy as before.
+
+---
+
+### Compose fields that are now accepted or handled differently
+
+* `runtime`, previously rejected, is accepted. A release that uses `runtime` or `annotations` requires Supervisor v19.3.0 or later, and devices with an older Supervisor reject it. A service that uses either can't also have a `contract.yml` in its build context, which fails with `Multiple contracts found for service <name>`. Declare its requirements with `io.balena.features.requires.*` labels instead, such as `io.balena.features.requires.sw.l4t: '>=32'`.
+* `balena deploy` and `balena push` don't support `profiles` yet and refuse a compose file that uses them. `balena deploy` previously dropped such services from the release without a warning.
+
+---
+
 ## Migrating to balena CLI v22
 
 This guide outlines the changes introduced in balena CLI v22 and provides instructions for when and how to migrate.

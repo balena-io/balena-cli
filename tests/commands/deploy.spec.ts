@@ -566,4 +566,23 @@ describe('balena deploy: project validation', function () {
 		expect(cleanOutput(err, true)).to.include.members(expectedErrorLines);
 		expect(out).to.be.empty;
 	});
+
+	it('should refuse a compose file that uses profiles, before building', async () => {
+		const projectPath = path.join(projectsPath, 'docker-compose', 'profiles');
+		await server.api.expectGetWhoAmI({ optional: true, persist: true });
+		await server.api.expectGetApplication({ expandArchitecture: true });
+		await server.docker.expectGetPing({ optional: true });
+		await server.docker.expectGetInfo({ optional: true });
+		await server.docker.expectGetVersion({ optional: true, persist: true });
+
+		const { out, err } = await runCommand(
+			`deploy testApp --build --source ${projectPath}`,
+		);
+		expect(cleanOutput(err, true)).to.include.members([
+			'Error: the compose file uses profiles (services: main),',
+			'which balena deploy does not support yet.',
+		]);
+		// No docker build is mocked, so getting here means nothing was built
+		expect(cleanOutput(out, true)).to.deep.equal(['[Error] Deploy failed']);
+	});
 });
