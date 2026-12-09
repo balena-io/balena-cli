@@ -1,4 +1,83 @@
 - commits:
+    - subject: Refuse compose files that use profiles in push and deploy
+      hash: 13195be221423eb11201f476fb7b5eb09a861775
+      body: |
+        The API sends a service to every device unless its image has profiles
+        registered, which the CLI doesn't do yet. Registering them relies on the
+        API's /resin model, so it's left for later.
+      footer:
+        Change-type: major
+        change-type: major
+      author: Christina Ying Wang
+      nested: []
+    - subject: Update @balena/compose to 9.2.1
+      hash: c43e03d0a3ddb7cd6c88b0a4a833a190bd38db73
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Christina Ying Wang
+      nested: []
+    - subject: "push: Resolve the compose file locally and target the builder's /v4
+        endpoint"
+      hash: 35c9fa83374a040e03ea42f3723126a75fe9b38c
+      body: >
+        - Parse docker-compose.yml with the user's environment and fold
+        env_file,
+          label_file, include and extends.file into one self-contained file,
+          which replaces the original in the uploaded tarball
+        - The builder's /v4/build re-parses it with interpolation off and no
+          environment, and rejects a file that still names a secondary file
+        - git push and older CLIs stay on /v3
+
+        - Leave dockerfilePath out of the build request when it is unset, since
+          /v4 refuses the empty string every earlier CLI sends
+        - Update @balena/compose to 9.0.1 and @balena/compose-parser to 1.4.0:
+          compose-parser 1.1.0 added serialize and the hostEnvironment option
+          this relies on, 1.3.2 reading the project's .env and 1.4.0 refusing
+          fields no Supervisor supports yet; compose 9 follows, since it
+          requires compose-parser 1.x
+        - Update the compose field tests for 1.4.0: attach, post_start,
+          pre_stop and volumes_from are denied outright, fields no Supervisor
+          supports yet are refused instead of warned about, and annotations
+          and runtime are allowed behind a Supervisor version requirement
+        - Add rejection tests for network.interface_name and for fields no
+          Supervisor supports yet
+        - Document the push changes and the stricter compose validation for
+        push,
+          build and deploy in MIGRATIONS.md
+      footer:
+        Change-type: major
+        change-type: major
+      author: Christina Ying Wang
+      nested: []
+    - subject: "push: Stop the upload spinner if the tarball cannot be prepared"
+      hash: 93194d06908846716e6e434aad15c44323236042
+      body: |
+        - A failure in tarDirectory left the spinner running over the error
+          message
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Christina Ying Wang
+      nested: []
+    - subject: "compose: Report compose file errors as expected errors"
+      hash: 682a35ac334ed3814e7fc7f024cc221c53138c72
+      body: >
+        - A ParseError or ValidationError from compose-parser describes the
+        user's
+          file, so it is shown as is instead of being reported as a CLI bug
+        - Anything else the parser throws, such as a missing binary, is still
+          unexpected and reported
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Christina Ying Wang
+      nested: []
+  version: 26.0.0
+  title: ""
+  date: 2026-12-09T07:36:32.631Z
+- commits:
     - subject: Deduplicate npm-shrinkwrap.json
       hash: ef938c85e30fc8b0f56d2ffba1cf2c6f57b98a67
       body: ""
