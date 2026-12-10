@@ -1,4 +1,16 @@
 - commits:
+    - subject: Allow compose files that use profiles in deploy
+      hash: e6b79f7536c123a464274c97c97160dde47743f8
+      body: ""
+      footer:
+        Change-type: minor
+        change-type: minor
+      author: Otavio Jacobi
+      nested: []
+  version: 26.1.0
+  title: ""
+  date: 2026-12-10T17:35:29.647Z
+- commits:
     - subject: Update balena-preload to v19.0.8
       hash: 1af78b96184404252bf6f013ec2c8513b11038ce
       body: |
