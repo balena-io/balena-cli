@@ -24,7 +24,7 @@
         "balena-device-init": "^8.2.1",
         "balena-errors": "^5.0.0",
         "balena-image-fs": "^7.6.0",
-        "balena-preload": "^19.0.6",
+        "balena-preload": "^19.0.8",
         "balena-sdk": "^23.3.0",
         "balena-semver": "^4.0.0",
         "balena-settings-client": "^6.0.0",
@@ -7803,9 +7803,9 @@
       }
     },
     "node_modules/balena-preload": {
-      "version": "19.0.6",
-      "resolved": "https://registry.npmjs.org/balena-preload/-/balena-preload-19.0.6.tgz",
-      "integrity": "sha512-644aVEMohzBKIG1PgoOFDEdVCvfS85aAJYKR7z7irBNVN5jEci2z4DpU/uU1EDtdmr3o/pLf5pr0xocp4y633Q==",
+      "version": "19.0.8",
+      "resolved": "https://registry.npmjs.org/balena-preload/-/balena-preload-19.0.8.tgz",
+      "integrity": "sha512-VjixkCD3FMBsHnhltZlaMneDsbYIN131LvTUPJE/yZrEbUu5WM6sEehpmya5CIxb82Ia7fw3+R4DZFiExgHjLA==",
       "license": "Apache-2.0",
       "dependencies": {
         "balena-sdk": "^23.0.0",
