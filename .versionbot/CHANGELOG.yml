@@ -1,4 +1,22 @@
 - commits:
+    - subject: Resolve the finalize SHA on fork-merge push events
+      hash: c29bb7f9b86f2591ef86d9410fa173ad369cb812
+      body: |
+        The stable promote step read the SHA from the pull_request payload only.
+        A fork-merge push has no pull_request, so oclif promote got an empty
+        --sha and failed. Fall back to the checked-out HEAD, the same rule as
+        getSHA() in automation/build-bin.ts, and fail loudly if both are empty.
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Kyle Harding <kyle@balena.io>
+        signed-off-by: Kyle Harding <kyle@balena.io>
+      author: Kyle Harding
+      nested: []
+  version: 26.1.1
+  title: ""
+  date: 2026-12-10T18:28:47.518Z
+- commits:
     - subject: Allow compose files that use profiles in deploy
       hash: e6b79f7536c123a464274c97c97160dde47743f8
       body: ""
