@@ -1,4 +1,90 @@
 - commits:
+    - subject: Update balena-preload to v19.0.8
+      hash: 1af78b96184404252bf6f013ec2c8513b11038ce
+      body: |
+        Update balena-preload from 19.0.6 to 19.0.8
+      footer:
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Kyle Harding <kyle@balena.io>
+        signed-off-by: Kyle Harding <kyle@balena.io>
+      author: Kyle Harding
+      nested:
+        - commits:
+            - subject: Move preloader to alpine 3.24 with Docker 27 from the dind image
+              hash: 58ec9d5423ce480e2930441cdebe61eedfaf8733
+              body: >
+                Alpine 3.21 is EOL. Rather than hold the whole userland back to
+                keep
+
+                Docker < 29, take current alpine and copy dockerd and friends
+                from the
+
+                digest-pinned docker:27.5.1-dind image. Renovate now holds the
+                docker
+
+                image below 29 instead of holding alpine.
+
+
+                The official dind image ships armv7 (armhf, GOARM=7) again, so
+                the
+
+                reason for 2642199 no longer applies.
+              footer:
+                See: https://github.com/balena-io/balena-cli/issues/3111
+                see: https://github.com/balena-io/balena-cli/issues/3111
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+            - subject: Pin preloader to alpine 3.21 to avoid Docker 29
+              hash: 20ee1e0a83924eeab8e7640cf770735d5bb4d5ee
+              body: >
+                Alpine 3.23+ ships Docker 29, whose BuildKit refuses the legacy
+                (v1)
+
+                cache metadata in balenaOS images, so the nested dockerd fails
+                at
+
+                get_image_info. Pin back to 3.21 (Docker 27.3.1) and hold alpine
+
+                below 3.22 in renovate.
+              footer:
+                See: https://github.com/balena-io/balena-cli/issues/3111
+                see: https://github.com/balena-io/balena-cli/issues/3111
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-preload-19.0.8
+          title: ""
+          date: 2026-12-10T13:49:09.011Z
+        - commits:
+            - subject: Update @types/dockerode to v4 to match docker-progress
+              hash: 19a234114edc9182af3452831ab4dc8a0208597a
+              body: >
+                docker-progress 5.6.0 moved to @types/dockerode ^4, so npm
+                installed a second copy next to our 3.x one and tsc rejected
+                passing our Docker instance to DockerProgress. dockerode itself
+                is already on v4.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-preload-19.0.7
+          title: ""
+          date: 2026-12-09T23:05:41.732Z
+  version: 26.0.3
+  title: ""
+  date: 2026-12-10T16:33:14.434Z
+- commits:
     - subject: Deduplicate dependencies
       hash: 4edfde07f16da39b50d4b91169ce50943ceaeea2
       body: ""
