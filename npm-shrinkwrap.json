@@ -10,7 +10,7 @@
       "hasInstallScript": true,
       "license": "Apache-2.0",
       "dependencies": {
-        "@balena/compose": "^9.2.1",
+        "@balena/compose": "^9.2.2",
         "@balena/compose-parser": "^1.4.0",
         "@balena/dockerignore": "^1.0.2",
         "@balena/env-parsing": "^1.1.8",
@@ -1833,9 +1833,9 @@
       }
     },
     "node_modules/@balena/compose": {
-      "version": "9.2.1",
-      "resolved": "https://registry.npmjs.org/@balena/compose/-/compose-9.2.1.tgz",
-      "integrity": "sha512-sN6tJFZFLZgtK0xPMvH4jdOLieQsVT1ioTocivoGhf26DbcNYn/4InLn2GjD6MWUmFHIYIqJ37M/xlQmqY+zug==",
+      "version": "9.2.2",
+      "resolved": "https://registry.npmjs.org/@balena/compose/-/compose-9.2.2.tgz",
+      "integrity": "sha512-+RnTwU/ZSQEQhzp6qMXBiOCBtPlHzQvon5NkwiGrgbwSdN9zunLMVjercavfBFdxTZwFojOV7cBJVmz43metaw==",
       "license": "Apache-2.0",
       "dependencies": {
         "@balena/compose-parser": "^1.1.0",
