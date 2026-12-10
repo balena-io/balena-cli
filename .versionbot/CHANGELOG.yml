@@ -1,4 +1,16 @@
 - commits:
+    - subject: Deduplicate dependencies
+      hash: 4edfde07f16da39b50d4b91169ce50943ceaeea2
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Thodoris Greasidis
+      nested: []
+  version: 26.0.2
+  title: ""
+  date: 2026-12-10T10:01:42.727Z
+- commits:
     - subject: Use crypto.randomBytes instead of deprecated pseudoRandomBytes
       hash: 8fb7063c471e53b7a51b8de1a5797b1c615ddd73
       body: ""
