@@ -44,14 +44,22 @@ runs:
       run: |
         set -ea
 
+        # Match getSHA() in automation/build-bin.ts. Pull request events set
+        # REF_SHA. Push events (fork merges) leave REF_SHA empty, so use the
+        # checked-out HEAD, which is the commit that publish built.
         SHA="${REF_SHA:0:7}"
+        SHA="${SHA:-$(git rev-parse --short=7 HEAD)}"
+        if [[ -z "${SHA}" ]]; then
+            echo "Error: cannot resolve the release SHA from REF_SHA or HEAD" >&2
+            exit 1
+        fi
         VERSION=$(jq -r .version < package.json)
 
         npm ci
         npx oclif promote \
         --channel stable \
-        --sha $SHA \
-        --version $VERSION \
+        --sha "$SHA" \
+        --version "$VERSION" \
         --macos \
         --win \
         --ignore-missing \
