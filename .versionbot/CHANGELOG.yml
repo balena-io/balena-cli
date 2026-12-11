@@ -1,4 +1,18 @@
 - commits:
+    - subject: Add OS profile management commands
+      hash: cdb53a8eb535bff796709e9fe5fd54266ad24c3a
+      body: ""
+      footer:
+        See: https://balena.fibery.io/Work/Project/OS-Profiles-CLI-MVP-2826
+        see: https://balena.fibery.io/Work/Project/OS-Profiles-CLI-MVP-2826
+        Change-type: minor
+        change-type: minor
+      author: Otavio Jacobi
+      nested: []
+  version: 26.2.0
+  title: ""
+  date: 2026-12-11T12:57:28.202Z
+- commits:
     - subject: Resolve the finalize SHA on fork-merge push events
       hash: c29bb7f9b86f2591ef86d9410fa173ad369cb812
       body: |
