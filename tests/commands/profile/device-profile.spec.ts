@@ -25,12 +25,10 @@ import {
 	FLEET,
 	RPI5,
 	bodyOf,
-	expectGetActivations,
 	expectGetCatalogOfApp,
 	expectGetCatalogEntry,
 	expectGetDevice,
 	expectGetDeviceByUuid,
-	expectGetDeviceOverrides,
 	expectGetById,
 	operatedBy,
 	pathsOf,
@@ -69,35 +67,45 @@ describe('balena device profile', function () {
 
 	describe('list', function () {
 		const expectListRequests = async () => {
+			// The fleet activations & device overrides are expanded in the device request
 			const device = await expectGetDevice(api, {
 				...DEVICE_A,
+				belongs_to__application: [
+					{
+						id: FLEET.id,
+						activates__profile_name__on__application: [
+							{
+								activates__profile_name: 'metrics',
+								on__application: { __id: RPI5.id },
+							},
+						],
+					},
+				],
 				should_be_operated_by__release: [
 					{
 						...operatedBy(RPI5)[0],
 						release_image: [{ image_profile: [{ profile_name: 'bluetooth' }] }],
 					},
 				],
+				device__overrides__profile_name__on__application: [
+					{
+						overrides__profile_name: 'bluetooth',
+						on__application: { __id: RPI5.id },
+						is_active: false,
+					},
+				],
 			});
-			// The SDK looks up the application & device ids for the profile models
+			// The SDK looks up the application id for the catalog model
 			await expectGetById(api, 'application', RPI5.id);
-			await expectGetById(api, 'application', FLEET.id);
-			await expectGetById(api, 'device', DEVICE_A.id);
 			const catalog = await expectGetCatalogOfApp(api, RPI5, [
 				CATALOG.bluetooth,
 				CATALOG.metrics,
 			]);
-			const activations = await expectGetActivations(api, [
-				{ activates__profile_name: 'metrics' },
-			]);
-			const overrides = await expectGetDeviceOverrides(api, DEVICE_A, [
-				{ overrides__profile_name: 'bluetooth', is_active: false },
-			]);
-			return { device, catalog, activations, overrides };
+			return { device, catalog };
 		};
 
 		it('should list the profiles and their effective state', async () => {
-			const { device, catalog, activations, overrides } =
-				await expectListRequests();
+			const { device, catalog } = await expectListRequests();
 
 			const { out, err } = await runCommand(`device profile list ${A}`);
 			expect(err).to.deep.equal([]);
@@ -112,17 +120,17 @@ describe('balena device profile', function () {
 			expect((await pathsOf(catalog))[0]).to.contain(
 				`application eq ${RPI5.id}`,
 			);
-			expect((await pathsOf(device))[0]).to.contain(
+			// The fleet activations & device overrides are fetched along with the device
+			const [devicePath] = await pathsOf(device);
+			expect(devicePath).to.contain(
 				'release_image($select=id;$expand=image_profile($select=profile_name))',
 			);
-			const [activationsPath] = await pathsOf(activations);
-			expect(activationsPath).to.contain(
-				`application eq ${DEVICE_A.belongs_to__application.__id}`,
+			expect(devicePath).to.contain(
+				'activates__profile_name__on__application($select=activates__profile_name,on__application',
 			);
-			expect(activationsPath).to.contain(`on__application eq ${RPI5.id}`);
-			const [overridesPath] = await pathsOf(overrides);
-			expect(overridesPath).to.contain(`device eq ${DEVICE_A.id}`);
-			expect(overridesPath).to.contain(`on__application eq ${RPI5.id}`);
+			expect(devicePath).to.contain(
+				'device__overrides__profile_name__on__application($select=overrides__profile_name,on__application,is_active',
+			);
 		});
 
 		it('should output JSON with --json', async () => {

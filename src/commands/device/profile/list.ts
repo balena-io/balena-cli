@@ -58,7 +58,7 @@ export default class DeviceProfileListCmd extends Command {
 		const { getDevice } = await import('../../../utils/sdk');
 
 		const device = await getDevice(params.uuid, {
-			$select: ['id', 'uuid', 'belongs_to__application'],
+			$select: ['id', 'uuid'],
 			$expand: {
 				should_be_operated_by__release: {
 					$select: 'id',
@@ -70,49 +70,73 @@ export default class DeviceProfileListCmd extends Command {
 						},
 					},
 				},
+				belongs_to__application: {
+					$select: 'id',
+					$expand: {
+						activates__profile_name__on__application: {
+							$select: ['activates__profile_name', 'on__application'],
+							$orderby: { activates__profile_name: 'asc' },
+						},
+					},
+				},
+				device__overrides__profile_name__on__application: {
+					$select: ['overrides__profile_name', 'on__application', 'is_active'],
+					$orderby: { overrides__profile_name: 'asc' },
+				},
 			},
 		});
-		const fleetId = device.belongs_to__application?.__id;
+		const fleet = device.belongs_to__application[0];
 		const osRelease = device.should_be_operated_by__release[0];
 		const hostApp = osRelease?.belongs_to__application[0];
-		if (fleetId == null || osRelease == null || hostApp == null) {
+		if (fleet == null || osRelease == null || hostApp == null) {
 			throw new ExpectedError(
 				`Device ${device.uuid} is not operated by any OS release, so no OS profiles are available to it`,
 			);
 		}
 
-		const { models } = getBalenaSdk();
-		const [catalog, activations, overrides] = await Promise.all([
-			models.application.profile.getCatalog(hostApp.id, {
+		const balena = getBalenaSdk();
+		const catalog = await balena.models.application.profile.getCatalog(
+			hostApp.id,
+			{
 				$select: ['catalogs__profile_name', 'description'],
 				// The earliest successful release carrying the profile
 				$expand: { available_since__release: { $select: 'raw_version' } },
-			}),
-			models.application.profile.getAllByApplication(fleetId, {
-				$select: 'activates__profile_name',
-				$filter: { on__application: hostApp.id },
-			}),
-			models.device.profile.getAllByDevice(device.id, {
-				$select: ['overrides__profile_name', 'is_active'],
-				$filter: { on__application: hostApp.id },
-			}),
-		]);
+			},
+		);
 
 		const inCurrentOs = new Set(
 			osRelease.release_image.flatMap((ri) =>
 				ri.image_profile.map((p) => p.profile_name),
 			),
 		);
-		const fleetActive = new Set(
-			activations.map((a) => a.activates__profile_name),
-		);
-		const overrideByName = new Map(
-			overrides.map((o) => [o.overrides__profile_name, o.is_active]),
-		);
+		const activationsByHostApp = new Map<number, Set<string>>();
+		for (const a of fleet.activates__profile_name__on__application) {
+			// TODO: Change to getOrInsert once we move to node26
+			let names = activationsByHostApp.get(a.on__application.__id);
+			if (names == null) {
+				names = new Set();
+				activationsByHostApp.set(a.on__application.__id, names);
+			}
+			names.add(a.activates__profile_name);
+		}
+		const overridesByHostApp = new Map<number, Map<string, boolean>>();
+		for (const d of device.device__overrides__profile_name__on__application) {
+			// TODO: Change to getOrInsert once we move to node26
+			let override = overridesByHostApp.get(d.on__application.__id);
+			if (override == null) {
+				override = new Map();
+				overridesByHostApp.set(d.on__application.__id, override);
+			}
+			override.set(d.overrides__profile_name, d.is_active);
+		}
+		// TODO: Once we start supporting profiles on user/supervisor apps,
+		// we should also be fetching & iterating over their catalogs as well.
+		const hostAppFleetActivation = activationsByHostApp.get(hostApp.id);
+		const hostAppProfileOverrideByName = overridesByHostApp.get(hostApp.id);
 		const rows = catalog.map((entry) => {
 			const name = entry.catalogs__profile_name;
-			const override = overrideByName.get(name) ?? null;
-			const isOnFleet = fleetActive.has(name);
+			const override = hostAppProfileOverrideByName?.get(name) ?? null;
+			const isOnFleet = hostAppFleetActivation?.has(name) ?? false;
 			return {
 				profile: name,
 				description: entry.description,
