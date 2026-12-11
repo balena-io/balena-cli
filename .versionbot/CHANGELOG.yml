@@ -1,4 +1,20 @@
 - commits:
+    - subject: Allow bind mounts of host paths under /tmp
+      hash: aec97b2023642d5cdf39c9efd0f2991b5933d29f
+      body: >
+        Update @balena/compose-parser to 1.5.0, which accepts bind mounts of
+        host paths under /tmp in build, deploy and push.
+      footer:
+        Resolves: "#3204"
+        resolves: "#3204"
+        Change-type: minor
+        change-type: minor
+      author: Shaun Mulligan
+      nested: []
+  version: 26.3.0
+  title: ""
+  date: 2026-12-11T15:31:52.779Z
+- commits:
     - subject: Add OS profile management commands
       hash: cdb53a8eb535bff796709e9fe5fd54266ad24c3a
       body: ""
