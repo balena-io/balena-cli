@@ -170,7 +170,7 @@
   },
   "dependencies": {
     "@balena/compose": "^9.2.2",
-    "@balena/compose-parser": "^1.4.0",
+    "@balena/compose-parser": "^1.5.0",
     "@balena/dockerignore": "^1.0.2",
     "@balena/env-parsing": "^1.1.8",
     "@balena/es-version": "^1.0.1",
