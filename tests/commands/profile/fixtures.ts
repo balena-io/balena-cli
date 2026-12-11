@@ -46,11 +46,11 @@ export const CATALOG = {
 export const pine = (d: object[]) => ({ body: { d } });
 
 /** The fleet lookup done by getApplication(), distinguished from the hostApps & id ones */
-export const expectGetFleet = (api: Api) =>
+export const expectGetFleet = (api: Api, fleet: object = FLEET) =>
 	api.expectPineRequest(
 		'GET',
 		/\/v7\/application[(?](?!.*is_host)(?!.*balena_os)(?!.*\$select=id$)/,
-		pine([FLEET]),
+		pine([fleet]),
 	);
 
 /** The lookup of an OS application by its slug */
@@ -97,19 +97,6 @@ export const expectGetActivations = (api: Api, rows: object[]) =>
 		api,
 		'application_profile',
 		`\\bapplication eq ${FLEET.id}\\b`,
-		rows,
-	);
-
-/** The profile overrides of a device */
-export const expectGetDeviceOverrides = (
-	api: Api,
-	device: { id: number },
-	rows: object[],
-) =>
-	expectGetProfiles(
-		api,
-		'device_profile_override',
-		`\\bdevice eq ${device.id}\\b`,
 		rows,
 	);
 
