@@ -51,12 +51,12 @@ export default class AppProfileListCmd extends Command {
 		const profiles = (
 			await getBalenaSdk().models.application.profile.getCatalog(params.slug, {
 				$select: ['catalogs__profile_name', 'description'],
-				$expand: { available_since__release: { $select: 'raw_version' } },
+				$expand: { available_since__release: { $select: 'semver' } },
 			})
 		).map((entry) => ({
 			profile: entry.catalogs__profile_name,
 			description: entry.description,
-			min_version: entry.available_since__release[0]?.raw_version ?? null,
+			min_version: entry.available_since__release[0]?.semver ?? null,
 		}));
 
 		if (options.json) {
