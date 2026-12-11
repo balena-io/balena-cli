@@ -100,19 +100,6 @@ export const expectGetActivations = (api: Api, rows: object[]) =>
 		rows,
 	);
 
-/** The profile overrides of a device */
-export const expectGetDeviceOverrides = (
-	api: Api,
-	device: { id: number },
-	rows: object[],
-) =>
-	expectGetProfiles(
-		api,
-		'device_profile_override',
-		`\\bdevice eq ${device.id}\\b`,
-		rows,
-	);
-
 /** The id lookup done by the SDK's `models.<resource>.get()`, given a numeric id */
 export const expectGetById = (
 	api: Api,
