@@ -115,7 +115,7 @@
     "@types/express": "5.0.6",
     "@types/fast-levenshtein": "0.0.4",
     "@types/fs-extra": "11.0.4",
-    "@types/glob": "8.1.0",
+    "@types/glob": "9.0.0",
     "@types/inquirer": "8.2.13",
     "@types/intercept-stdout": "0.1.0",
     "@types/is-root": "2.1.2",
