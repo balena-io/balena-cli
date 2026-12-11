@@ -4,5 +4,5 @@ services:
       context: ./service1
     volumes:
       - type: bind
-        source: /tmp/data
+        source: /mnt/data
         target: /data
