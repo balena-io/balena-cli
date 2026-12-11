@@ -60,28 +60,34 @@ export default class FleetProfileListCmd extends Command {
 
 		const fleet = await getApplication(balena, params.fleet, {
 			$select: ['id', 'slug'],
+			$expand: {
+				activates__profile_name__on__application: {
+					$select: ['activates__profile_name', 'on__application'],
+					$orderby: { activates__profile_name: 'asc' },
+				},
+			},
 		});
-		const { models } = balena;
-		const [hostApps, activations] = await Promise.all([
-			models.application.resolveHostApplications(fleet.id, {
+		const hostApps = await balena.models.application.resolveHostApplications(
+			fleet.id,
+			{
 				$select: ['id', 'slug'],
 				$expand: {
 					application_profile_catalog: {
 						$select: ['catalogs__profile_name', 'description'],
 					},
 				},
-			}),
-			models.application.profile.getAllByApplication(fleet.id, {
-				$select: ['activates__profile_name', 'on__application'],
-			}),
-		]);
+			},
+		);
 
 		const activationsByHostApp = new Map<number, Set<string>>();
-		for (const a of activations) {
-			const names =
-				activationsByHostApp.get(a.on__application.__id) ?? new Set();
+		for (const a of fleet.activates__profile_name__on__application) {
+			// TODO: Change to getOrInsert once we move to node26
+			let names = activationsByHostApp.get(a.on__application.__id);
+			if (names == null) {
+				names = new Set();
+				activationsByHostApp.set(a.on__application.__id, names);
+			}
 			names.add(a.activates__profile_name);
-			activationsByHostApp.set(a.on__application.__id, names);
 		}
 		const groups = hostApps.map((hostApp) => ({
 			os_application: { id: hostApp.id, slug: hostApp.slug },

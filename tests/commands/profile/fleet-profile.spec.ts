@@ -26,8 +26,6 @@ import {
 	RPI5,
 	bodyOf,
 	expectGetActivation,
-	expectGetActivations,
-	expectGetById,
 	expectGetCatalogEntry,
 	expectGetFleet,
 	expectGetFleetHostApps,
@@ -36,6 +34,14 @@ import {
 } from './fixtures';
 
 const ACTIVATIONS = /\/v7\/application_profile\?\$select=id$/;
+
+/** The fleet, with the profile activations that `fleet profile list` expands in its request */
+const fleetWithActivations = (
+	activations: Array<{
+		activates__profile_name: string;
+		on__application: { __id: number };
+	}>,
+) => ({ ...FLEET, activates__profile_name__on__application: activations });
 
 describe('balena fleet profile', function () {
 	let api: MockHttpServer['api'];
@@ -59,18 +65,21 @@ describe('balena fleet profile', function () {
 
 	describe('list', function () {
 		it('should list profiles grouped by OS application', async () => {
-			await expectGetFleet(api);
+			const fleet = await expectGetFleet(
+				api,
+				fleetWithActivations([
+					{
+						activates__profile_name: 'bluetooth',
+						on__application: { __id: 1 },
+					},
+				]),
+			);
 			const hostApps = await expectGetFleetHostApps(api, [
 				{ ...RPI4, application_profile_catalog: [] },
 				{
 					...RPI5,
 					application_profile_catalog: [CATALOG.bluetooth, CATALOG.metrics],
 				},
-			]);
-			// The SDK looks up the application id for the profile model
-			await expectGetById(api, 'application', FLEET.id);
-			const activations = await expectGetActivations(api, [
-				{ activates__profile_name: 'bluetooth', on__application: { __id: 1 } },
 			]);
 
 			const { out, err } = await runCommand('fleet profile list myorg/myfleet');
@@ -93,18 +102,17 @@ describe('balena fleet profile', function () {
 			expect(hostAppsPath).to.contain(
 				'$expand=application_profile_catalog($select=catalogs__profile_name,description)',
 			);
-			expect((await pathsOf(activations))[0]).to.contain(
-				`application eq ${FLEET.id}`,
+			// The fleet activations are fetched along with the fleet
+			expect((await pathsOf(fleet))[0]).to.contain(
+				'activates__profile_name__on__application($select=activates__profile_name,on__application',
 			);
 		});
 
 		it('should output JSON with --json', async () => {
-			await expectGetFleet(api);
+			await expectGetFleet(api, fleetWithActivations([]));
 			await expectGetFleetHostApps(api, [
 				{ ...RPI5, application_profile_catalog: [CATALOG.bluetooth] },
 			]);
-			await expectGetById(api, 'application', FLEET.id);
-			await expectGetActivations(api, []);
 
 			const { out, err } = await runCommand(
 				'fleet profile list myorg/myfleet --json',
@@ -125,10 +133,8 @@ describe('balena fleet profile', function () {
 		});
 
 		it('should report fleets without devices operated by an OS application', async () => {
-			await expectGetFleet(api);
+			await expectGetFleet(api, fleetWithActivations([]));
 			await expectGetFleetHostApps(api, []);
-			await expectGetById(api, 'application', FLEET.id);
-			await expectGetActivations(api, []);
 
 			const { out } = await runCommand('fleet profile list myorg/myfleet');
 			expect(cleanOutput(out)).to.deep.equal([
@@ -331,7 +337,7 @@ describe('balena fleet profile', function () {
 					const { out, err } = await runCommand(
 						'fleet profile activate myorg/myfleet metrics',
 					);
-					expect(err).to.deep.equal([]);
+					expect(cleanOutput(err)).to.deep.equal([]);
 					expect(cleanOutput(out).join(' ')).to.contain(
 						'Select the OS application of fleet myorg/myfleet',
 					);
@@ -366,7 +372,7 @@ describe('balena fleet profile', function () {
 					const { out, err } = await runCommand(
 						'fleet profile activate myorg/myfleet bluetooth',
 					);
-					expect(err).to.deep.equal([]);
+					expect(cleanOutput(err)).to.deep.equal([]);
 					expect(cleanOutput(out).slice(-2)).to.deep.equal([
 						`Profile 'bluetooth' of ${RPI4.slug} activated for fleet myorg/myfleet`,
 						`Profile 'bluetooth' of ${RPI5.slug} activated for fleet myorg/myfleet`,
