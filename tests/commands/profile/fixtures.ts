@@ -32,8 +32,7 @@ const entry = (
 	catalogs__profile_name: name,
 	description,
 	application: [app],
-	available_since__release:
-		minVersion == null ? [] : [{ raw_version: minVersion }],
+	available_since__release: minVersion == null ? [] : [{ semver: minVersion }],
 });
 
 export const CATALOG = {
