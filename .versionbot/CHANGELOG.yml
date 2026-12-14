@@ -1,4 +1,18 @@
 - commits:
+    - subject: "fleet profile list: Optimize by combining the requests"
+      hash: 5814aba17c6ea13fdd15fd3a4a0c2623ee3ce49f
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+        See: https://balena.fibery.io/Work/Project/OS-Profiles-CLI-MVP-2826
+        see: https://balena.fibery.io/Work/Project/OS-Profiles-CLI-MVP-2826
+      author: Thodoris Greasidis
+      nested: []
+  version: 26.3.1
+  title: ""
+  date: 2026-12-14T14:30:49.803Z
+- commits:
     - subject: Allow bind mounts of host paths under /tmp
       hash: aec97b2023642d5cdf39c9efd0f2991b5933d29f
       body: >
