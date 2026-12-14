@@ -46,11 +46,11 @@ export const CATALOG = {
 export const pine = (d: object[]) => ({ body: { d } });
 
 /** The fleet lookup done by getApplication(), distinguished from the hostApps & id ones */
-export const expectGetFleet = (api: Api) =>
+export const expectGetFleet = (api: Api, fleet: object = FLEET) =>
 	api.expectPineRequest(
 		'GET',
 		/\/v7\/application[(?](?!.*is_host)(?!.*balena_os)(?!.*\$select=id$)/,
-		pine([FLEET]),
+		pine([fleet]),
 	);
 
 /** The lookup of an OS application by its slug */
