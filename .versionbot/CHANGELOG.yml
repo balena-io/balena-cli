@@ -1,4 +1,16 @@
 - commits:
+    - subject: Use the semver for the profiles minimum version
+      hash: 3e2f9581f670edcd1dba1acc276387f5b0d633d5
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Otavio Jacobi
+      nested: []
+  version: 26.3.3
+  title: ""
+  date: 2026-12-15T15:35:19.304Z
+- commits:
     - subject: "device profile list: Optimize by combining the requests"
       hash: 56ee40825201a3161d9af0afff8ab14d9236eac8
       body: ""
