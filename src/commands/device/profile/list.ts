@@ -100,7 +100,7 @@ export default class DeviceProfileListCmd extends Command {
 			{
 				$select: ['catalogs__profile_name', 'description'],
 				// The earliest successful release carrying the profile
-				$expand: { available_since__release: { $select: 'raw_version' } },
+				$expand: { available_since__release: { $select: 'semver' } },
 			},
 		);
 
@@ -140,7 +140,7 @@ export default class DeviceProfileListCmd extends Command {
 			return {
 				profile: name,
 				description: entry.description,
-				min_version: entry.available_since__release[0]?.raw_version ?? null,
+				min_version: entry.available_since__release[0]?.semver ?? null,
 				in_current_os: inCurrentOs.has(name),
 				fleet: isOnFleet,
 				override,
