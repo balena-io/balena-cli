@@ -1,4 +1,18 @@
 - commits:
+    - subject: "device profile list: Optimize by combining the requests"
+      hash: 56ee40825201a3161d9af0afff8ab14d9236eac8
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+        See: https://balena.fibery.io/Work/Project/OS-Profiles-CLI-MVP-2826
+        see: https://balena.fibery.io/Work/Project/OS-Profiles-CLI-MVP-2826
+      author: Thodoris Greasidis
+      nested: []
+  version: 26.3.2
+  title: ""
+  date: 2026-12-15T14:06:37.680Z
+- commits:
     - subject: "fleet profile list: Optimize by combining the requests"
       hash: 5814aba17c6ea13fdd15fd3a4a0c2623ee3ce49f
       body: ""
