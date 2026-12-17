@@ -184,7 +184,7 @@
     "balena-errors": "^5.0.0",
     "balena-image-fs": "^7.6.0",
     "balena-preload": "^19.0.8",
-    "balena-sdk": "^23.4.0",
+    "balena-sdk": "balena-sdk@build-renovate/p-throttle-5.x",
     "balena-semver": "^4.0.0",
     "balena-settings-client": "^6.0.0",
     "balena-settings-storage": "^9.0.0",
@@ -252,7 +252,8 @@
   "overrides": {
     "inline-source-cli": {
       "inline-source": "^8.0.3"
-    }
+    },
+    "balena-sdk": "balena-sdk@build-renovate/p-throttle-5.x"
   },
   "versionist": {
     "publishedAt": "2026-12-17T15:16:34.089Z"
