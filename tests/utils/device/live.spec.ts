@@ -114,9 +114,11 @@ describeSS('LivepushManager::setupFilesystemWatcher', function () {
 			);
 			monitors[serviceName] = monitor;
 
-			await new Promise((resolve, reject) => {
+			await new Promise<void>((resolve, reject) => {
 				monitor.on('error', reject);
-				monitor.on('ready', resolve);
+				monitor.on('ready', () => {
+					resolve();
+				});
 			});
 		}
 		return monitors;
