@@ -1,4 +1,25 @@
 - commits:
+    - subject: Deduplicate dependencies
+      hash: 2181ee791739b7dacda07a28ec1a8fc4608cd37e
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+    - subject: Update dependency chokidar to v4
+      hash: 41b1a5800090abdf1c1427a055836b49e988aff7
+      body: |
+        Update chokidar from 3.6.0 to 4.0.3
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 26.3.4
+  title: ""
+  date: 2026-12-17T15:16:33.312Z
+- commits:
     - subject: Use the semver for the profiles minimum version
       hash: 3e2f9581f670edcd1dba1acc276387f5b0d633d5
       body: ""
