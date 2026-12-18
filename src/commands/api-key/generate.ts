@@ -32,7 +32,7 @@ async function isLoggedInWithJwt() {
 	const balena = getBalenaSdk();
 	try {
 		const token = await balena.auth.getToken();
-		const { default: jwtDecode } = await import('jwt-decode');
+		const { jwtDecode } = await import('jwt-decode');
 		jwtDecode(token);
 		return true;
 	} catch {
