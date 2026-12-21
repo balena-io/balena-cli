@@ -809,6 +809,25 @@ volumes:
 		});
 	});
 
+	// The builder registers them, as with balena deploy
+	it('keeps profiles in the uploaded compose file', async () => {
+		const projectPath = path.join(projectsPath, 'docker-compose', 'profiles');
+		const resolved = `services:
+  main:
+    build:
+      context: '.'
+      dockerfile: 'Dockerfile'
+    command: null
+    profiles:
+      - 'gpu'
+      - 'debug'
+`;
+		await testResolvedCompose(projectPath, {
+			Dockerfile: { fileSize: 27, type: 'file' },
+			'docker-compose.yml': composeFile(resolved),
+		});
+	});
+
 	it('interpolates variables from the shell environment', async () => {
 		const projectPath = path.join(
 			projectsPath,
@@ -916,20 +935,6 @@ describe('balena push: compose file errors', function () {
 		await expectComposeError(
 			'services:\n  service1:\n    build: [./service1\n',
 			'Error parsing composition file',
-		);
-	});
-
-	it('should refuse a compose file that uses profiles', async () => {
-		await expectComposeError(
-			[
-				'services:',
-				'  service1:',
-				'    build: ./service1',
-				'  debug:',
-				'    build: ./service1',
-				'    profiles: [dev]',
-			].join('\n'),
-			'uses profiles (services: debug),',
 		);
 	});
 
