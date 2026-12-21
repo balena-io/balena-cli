@@ -151,6 +151,7 @@ export async function getCapitanoDoc(): Promise<typeof capitanoDoc> {
 		mdParser.getSectionOfTitle('Choosing a shell (command prompt/terminal)'),
 		mdParser.getSectionOfTitle('Logging in'),
 		mdParser.getSectionOfTitle('Proxy support'),
+		mdParser.getSectionOfTitle('Compose file variable interpolation'),
 		mdParser.getSectionOfTitle('Support, FAQ and troubleshooting'),
 		mdParser.getSectionOfTitle('Deprecation policy'),
 	]);

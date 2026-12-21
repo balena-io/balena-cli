@@ -131,6 +131,51 @@ Matched patterns are excluded from proxying. Wildcard expressions are documented
 resolution, so a pattern like `'192.168.*'` will **not** match a hostname that resolves to an IP
 address like `192.168.1.2`.
 
+## Compose file variable interpolation
+
+`balena build`, `balena deploy` and `balena push` fill in variables in the compose file on your
+machine, before anything is built or uploaded. The builder doesn't interpolate the file again,
+and never uses its own environment.
+
+Values come from your shell environment, then the project's `.env` file. A variable set in both
+takes the shell's value. `.env` only fills in the compose file: its variables are not added to a
+service's environment. Use `environment` or `env_file` for that. `env_file` is not used for
+interpolation.
+
+The syntax follows the [Compose
+specification](https://docs.docker.com/reference/compose-file/interpolation/):
+
+| In the compose file | Becomes |
+|---|---|
+| `$VAR`, `${VAR}` | the variable's value, or an empty string if it isn't set |
+| `${VAR:-default}` | `default` if `VAR` is unset or empty (`${VAR-default}`: only if unset) |
+| `${VAR:+other}` | `other` if `VAR` is set and not empty, else an empty string |
+| `${VAR:?message}` | an error with `message` if `VAR` is unset or empty, and nothing is built |
+| `$$` | a literal `$` |
+
+A valueless `environment` entry, such as `FOO:`, takes `FOO`'s value the same way.
+
+Unset variables become empty strings without a warning. To pass a `$` through to the container,
+for example to a shell in `command` or `entrypoint`, write it as `$$`:
+
+```yaml
+services:
+  main:
+    environment:
+      GREETING: hello
+    command: ["/bin/sh", "-c", "echo $$GREETING"]
+```
+
+Shell-only expansions such as `${VAR,,}`, `${#VAR}` or `${VAR:0:3}` are not valid in a compose
+file and fail the command, so escape them too: `$${VAR,,}`.
+
+The interpolated file is what the release is created from, so resolved values are stored with the
+release. Avoid interpolating secrets into it.
+
+`balena build` and `balena deploy` interpolate from balena CLI v25, and `balena push` from v26.
+Earlier versions of `balena push`, and `git push`, send the compose file as written, so `$$`
+reaches the container unchanged there.
+
 ## Command reference documentation
 
 The full CLI command reference is available [on the web](https://www.balena.io/docs/reference/cli/
