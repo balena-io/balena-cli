@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency jwt-decode to v4
+      hash: d1afced360f2e3b0745d01d02220e2bd192f421f
+      body: |
+        Update jwt-decode from 3.1.2 to 4.0.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 26.3.5
+  title: ""
+  date: 2026-12-21T14:25:59.050Z
+- commits:
     - subject: Deduplicate dependencies
       hash: 2181ee791739b7dacda07a28ec1a8fc4608cd37e
       body: ""
