@@ -43,7 +43,7 @@ Remove these fields from your compose file to build and deploy as before.
 ### Compose fields that are now accepted or handled differently
 
 * `runtime`, previously rejected, is accepted. A release that uses `runtime` or `annotations` requires Supervisor v19.3.0 or later, and devices with an older Supervisor reject it. A service that uses either can't also have a `contract.yml` in its build context, which fails with `Multiple contracts found for service <name>`. Declare its requirements with `io.balena.features.requires.*` labels instead, such as `io.balena.features.requires.sw.l4t: '>=32'`.
-* Services with `profiles` are kept in the release, and `balena deploy` registers their profiles. Such services were previously always dropped from the release. `balena push` doesn't support `profiles` yet and refuses a compose file that uses them.
+* Services with `profiles` are kept in the release, and their profiles are registered. Such services were previously dropped from the release by `balena deploy` and refused by `balena push`.
 
 ---
 
