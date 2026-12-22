@@ -72,6 +72,20 @@ async function applyPatches() {
 }
 
 async function run() {
+	const patchPackagePath = path.join(
+		'node_modules',
+		'patch-package',
+		'index.js',
+	);
+	if (!fs.existsSync(patchPackagePath)) {
+		// End-user install (e.g. `npm i -g balena-cli`): devDependencies,
+		// including patch-package, are not installed. The only patches are
+		// `.dev.patch` files for devDependencies, so there is nothing to do.
+		// If a patch for a production dependency is ever added, patch-package
+		// must be moved back to `dependencies`.
+		console.error('patch-package not installed; skipping patches');
+		return;
+	}
 	try {
 		await applyPatches();
 	} catch (err) {
