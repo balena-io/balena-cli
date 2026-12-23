@@ -96,6 +96,297 @@ async function pruneUnusedPrebuilds(): Promise<void> {
 	}
 }
 
+/**
+ * Find the directory of package `name` the way Node.js would when it is
+ * required from `fromDir`, without looking above `stopAt`.
+ */
+function resolvePackageDir(
+	name: string,
+	fromDir: string,
+	stopAt: string,
+): string | undefined {
+	let dir = fromDir;
+	for (;;) {
+		const candidate = path.join(dir, 'node_modules', name);
+		if (fs.existsSync(path.join(candidate, 'package.json'))) {
+			return fs.realpathSync(candidate);
+		}
+		const parent = path.dirname(dir);
+		if (dir === stopAt || parent === dir) {
+			return undefined;
+		}
+		dir = parent;
+	}
+}
+
+/**
+ * Collect the directories of every installed package reachable from
+ * `startDirs`, following dependencies, optionalDependencies and
+ * peerDependencies. The edge `skipEdge.from -> skipEdge.to` is not followed.
+ */
+function collectReachable(
+	startDirs: string[],
+	stopAt: string,
+	skipEdge?: { from: string; to: string },
+): Set<string> {
+	const seen = new Set<string>();
+	const stack = [...startDirs];
+	while (stack.length > 0) {
+		const dir = stack.pop()!;
+		if (seen.has(dir)) {
+			continue;
+		}
+		seen.add(dir);
+		const pkg = fs.readJsonSync(path.join(dir, 'package.json'));
+		const names = Object.keys({
+			...pkg.dependencies,
+			...pkg.optionalDependencies,
+			...pkg.peerDependencies,
+		});
+		for (const name of names) {
+			const depDir = resolvePackageDir(name, dir, stopAt);
+			if (depDir && !(dir === skipEdge?.from && depDir === skipEdge.to)) {
+				stack.push(depDir);
+			}
+		}
+	}
+	return seen;
+}
+
+/**
+ * Remove the commands that the package in `pkgDir` installed into the
+ * `node_modules/.bin` folder next to it: a link on Linux and macOS, and
+ * `.cmd` and `.ps1` wrappers on Windows. Left in place, a link to a removed
+ * package is broken and makes oclif fail when it copies the workspace.
+ */
+async function removePackageBins(pkgDir: string): Promise<void> {
+	const pkg = fs.readJsonSync(path.join(pkgDir, 'package.json'));
+	const names =
+		typeof pkg.bin === 'string'
+			? [pkg.name.split('/').pop()]
+			: Object.keys(pkg.bin ?? {});
+	const marker = `${path.sep}node_modules${path.sep}`;
+	const binDir = path.join(
+		pkgDir.slice(0, pkgDir.lastIndexOf(marker)),
+		'node_modules',
+		'.bin',
+	);
+	for (const name of names) {
+		for (const file of [name, `${name}.cmd`, `${name}.ps1`]) {
+			const target = path.join(binDir, file);
+			if (fs.existsSync(target) || isSymlink(target)) {
+				console.log('Removing', target);
+				await fs.remove(target);
+			}
+		}
+	}
+}
+
+function isSymlink(file: string): boolean {
+	try {
+		return fs.lstatSync(file).isSymbolicLink();
+	} catch {
+		return false;
+	}
+}
+
+/** List symbolic links under `dir` whose target does not exist. */
+async function findBrokenLinks(dir: string): Promise<string[]> {
+	const entries = await fsAsync.readdir(dir, {
+		recursive: true,
+		withFileTypes: true,
+	});
+	return entries
+		.filter((entry) => entry.isSymbolicLink())
+		.map((entry) => path.join(entry.parentPath, entry.name))
+		.filter((link) => !fs.existsSync(link));
+}
+
+/**
+ * Remove `@sentry/bundler-plugins` and the packages only it uses (the
+ * `sentry` CLI package, `oxc-parser` and its native binding, etc., about
+ * 32 MB) from the standalone package.
+ *
+ * `@sentry/node` v11 lists it as a dependency, but only its `./vite`,
+ * `./rollup`, `./webpack` and `./esbuild` entry points use it; the CLI only
+ * loads the main entry. Sentry plans to make it an optional peer dependency
+ * in v12, after which this step can be deleted:
+ * https://github.com/getsentry/sentry-javascript/issues/24849
+ *
+ * Runs in the oclif workspace (current directory), via the `pretarball`
+ * script. Only packages reachable from `@sentry/bundler-plugins` and from
+ * nothing else are removed. The build fails if `@sentry/node` cannot be
+ * loaded afterwards.
+ */
+export async function pruneSentryBundlerPlugins(): Promise<void> {
+	const root = fs.realpathSync(process.cwd());
+	const sentryNode = resolvePackageDir('@sentry/node', root, root);
+	const bundlerPlugins =
+		sentryNode &&
+		resolvePackageDir('@sentry/bundler-plugins', sentryNode, root);
+	if (!sentryNode || !bundlerPlugins) {
+		console.log('@sentry/bundler-plugins not installed; nothing to prune');
+		return;
+	}
+
+	const rootPkg = fs.readJsonSync(path.join(root, 'package.json'));
+	const rootDeps = Object.keys({
+		...rootPkg.dependencies,
+		...rootPkg.optionalDependencies,
+	})
+		.map((name) => resolvePackageDir(name, root, root))
+		.filter((dir): dir is string => dir != null);
+
+	const stillNeeded = collectReachable(rootDeps, root, {
+		from: sentryNode,
+		to: bundlerPlugins,
+	});
+	const candidates = collectReachable([bundlerPlugins], root);
+	const toRemove = [...candidates].filter((dir) => !stillNeeded.has(dir));
+
+	if (!toRemove.includes(bundlerPlugins)) {
+		console.log(
+			'@sentry/bundler-plugins is used by another package; not pruning it',
+		);
+		return;
+	}
+	for (const dir of toRemove) {
+		await removePackageBins(dir);
+	}
+	for (const dir of toRemove) {
+		console.log('Removing', path.relative(root, dir));
+		await fs.remove(dir);
+	}
+	const brokenLinks = await findBrokenLinks(path.join(root, 'node_modules'));
+	if (brokenLinks.length > 0) {
+		throw new Error(
+			`Pruning left broken links that would break packaging:\n${brokenLinks.join('\n')}`,
+		);
+	}
+
+	// Fail the build if a future @sentry/node starts loading the removed
+	// packages from its main entry point.
+	await execFileAsync(process.execPath, ['-e', "require('@sentry/node')"], {
+		cwd: root,
+	});
+	console.log(`Removed ${toRemove.length} packages; @sentry/node still loads`);
+}
+
+/** File name endings that nothing loads at runtime. */
+const UNUSED_FILE_SUFFIXES = [
+	// Source maps: only read with `--enable-source-maps`, which the CLI does
+	// not use, and Sentry does not read them either.
+	'.js.map',
+	'.cjs.map',
+	'.mjs.map',
+	'.d.ts.map',
+	'.css.map',
+	// Type definitions
+	'.d.ts',
+	'.d.mts',
+	'.d.cts',
+	// Docs
+	'.md',
+	'.markdown',
+];
+
+/** Licence and notice files are kept even when they end in `.md`. */
+const KEEP_FILE_PREFIXES = ['license', 'licence', 'notice', 'copying'];
+
+/**
+ * Some packages have no licence file and state their licence only in the
+ * README. Licences such as MIT and BSD require that notice to ship with the
+ * code, so a README is kept when its folder has no licence file.
+ */
+const README_PREFIX = 'readme';
+
+/**
+ * date-fns locales other than the default (en-US), which `formatDuration`
+ * loads via `_lib/defaultLocale`. The CLI imports no other locale. Remove this
+ * once date-fns is replaced with native APIs.
+ */
+const DATE_FNS_LOCALES_KEPT = ['_lib', 'en-US'];
+
+/**
+ * Remove files from `node_modules` that are never loaded at runtime (source
+ * maps, type definitions, docs) and unused date-fns locales, from the
+ * standalone package. Licence files are kept, and so is a README when it is
+ * the package's only licence notice.
+ *
+ * Runs in the oclif workspace (current directory), via the `pretarball`
+ * script.
+ */
+export async function pruneUnusedFiles(): Promise<void> {
+	const nodeModules = path.join(process.cwd(), 'node_modules');
+	let count = 0;
+	let bytes = 0;
+	const sizeOf = async (target: string): Promise<number> => {
+		const stats = await fsAsync.lstat(target);
+		if (!stats.isDirectory()) {
+			return stats.size;
+		}
+		let total = 0;
+		for (const name of await fsAsync.readdir(target)) {
+			total += await sizeOf(path.join(target, name));
+		}
+		return total;
+	};
+	const remove = async (target: string) => {
+		bytes += await sizeOf(target);
+		await fs.remove(target);
+		count++;
+	};
+	const licenceFileByDir = new Map<string, boolean>();
+	const hasLicenceFile = async (dir: string): Promise<boolean> => {
+		let found = licenceFileByDir.get(dir);
+		if (found === undefined) {
+			const names = await fsAsync.readdir(dir);
+			found = names.some((n) =>
+				KEEP_FILE_PREFIXES.some((prefix) => n.toLowerCase().startsWith(prefix)),
+			);
+			licenceFileByDir.set(dir, found);
+		}
+		return found;
+	};
+
+	const entries = await fsAsync.readdir(nodeModules, {
+		recursive: true,
+		withFileTypes: true,
+	});
+	for (const entry of entries) {
+		if (!entry.isFile()) {
+			continue;
+		}
+		const name = entry.name.toLowerCase();
+		if (
+			!UNUSED_FILE_SUFFIXES.some((suffix) => name.endsWith(suffix)) ||
+			KEEP_FILE_PREFIXES.some((prefix) => name.startsWith(prefix))
+		) {
+			continue;
+		}
+		if (
+			name.startsWith(README_PREFIX) &&
+			!(await hasLicenceFile(entry.parentPath))
+		) {
+			continue;
+		}
+		await remove(path.join(entry.parentPath, entry.name));
+	}
+
+	for (const localeDir of new GlobSync('node_modules/**/date-fns/locale')
+		.found) {
+		for (const name of await fsAsync.readdir(localeDir)) {
+			if (!DATE_FNS_LOCALES_KEPT.some((kept) => name.startsWith(kept))) {
+				await remove(path.join(localeDir, name));
+			}
+		}
+	}
+
+	console.log(
+		`Removed ${count} unused files and folders (${(bytes / 1e6).toFixed(1)} MB)`,
+	);
+}
+
 export async function signFilesForNotarization() {
 	console.log('Signing files for notarization');
 	// If signFilesForNotarization is called on the test CI environment (which will not set CSC_LINK)
