@@ -74,14 +74,16 @@ interface ParsedEnvironment {
 	[serviceName: string]: { [key: string]: string };
 }
 
-function environmentFromInput(
+export function environmentFromInput(
 	envs: string[],
 	serviceNames: string[],
 	logger: Logger,
 ): ParsedEnvironment {
 	// A normal environment variable regex, with an added part
-	// to find a colon followed servicename at the start
-	const varRegex = /^(?:([^\s:]+):)?([^\s]+?)=(.*)$/;
+	// to find a colon followed servicename at the start. The
+	// servicename excludes '=' so that it cannot match a colon
+	// in the variable's value
+	const varRegex = /^(?:([^\s:=]+):)?([^\s]+?)=(.*)$/;
 
 	const ret: ParsedEnvironment = {};
 	// Populate the object with the servicenames, as it
