@@ -22,6 +22,7 @@ import {
 	buildStandalone,
 	catchUncommitted,
 	pruneSentryBundlerPlugins,
+	pruneUnusedFiles,
 	signFilesForNotarization,
 	testShrinkwrap,
 } from './build-bin';
@@ -52,6 +53,7 @@ async function parse(args?: string[]) {
 		'build:installer': buildOclifInstaller,
 		'build:standalone': buildStandalone,
 		'prune:sentry': pruneSentryBundlerPlugins,
+		'prune:files': pruneUnusedFiles,
 		'sign:binaries': signFilesForNotarization,
 		'catch-uncommitted': catchUncommitted,
 		'test-shrinkwrap': testShrinkwrap,

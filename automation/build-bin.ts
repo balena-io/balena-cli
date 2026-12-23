@@ -272,6 +272,121 @@ export async function pruneSentryBundlerPlugins(): Promise<void> {
 	console.log(`Removed ${toRemove.length} packages; @sentry/node still loads`);
 }
 
+/** File name endings that nothing loads at runtime. */
+const UNUSED_FILE_SUFFIXES = [
+	// Source maps: only read with `--enable-source-maps`, which the CLI does
+	// not use, and Sentry does not read them either.
+	'.js.map',
+	'.cjs.map',
+	'.mjs.map',
+	'.d.ts.map',
+	'.css.map',
+	// Type definitions
+	'.d.ts',
+	'.d.mts',
+	'.d.cts',
+	// Docs
+	'.md',
+	'.markdown',
+];
+
+/** Licence and notice files are kept even when they end in `.md`. */
+const KEEP_FILE_PREFIXES = ['license', 'licence', 'notice', 'copying'];
+
+/**
+ * Some packages have no licence file and state their licence only in the
+ * README. Licences such as MIT and BSD require that notice to ship with the
+ * code, so a README is kept when its folder has no licence file.
+ */
+const README_PREFIX = 'readme';
+
+/**
+ * date-fns locales other than the default (en-US), which `formatDuration`
+ * loads via `_lib/defaultLocale`. The CLI imports no other locale. Remove this
+ * once date-fns is replaced with native APIs.
+ */
+const DATE_FNS_LOCALES_KEPT = ['_lib', 'en-US'];
+
+/**
+ * Remove files from `node_modules` that are never loaded at runtime (source
+ * maps, type definitions, docs) and unused date-fns locales, from the
+ * standalone package. Licence files are kept, and so is a README when it is
+ * the package's only licence notice.
+ *
+ * Runs in the oclif workspace (current directory), via the `pretarball`
+ * script.
+ */
+export async function pruneUnusedFiles(): Promise<void> {
+	const nodeModules = path.join(process.cwd(), 'node_modules');
+	let count = 0;
+	let bytes = 0;
+	const sizeOf = async (target: string): Promise<number> => {
+		const stats = await fsAsync.lstat(target);
+		if (!stats.isDirectory()) {
+			return stats.size;
+		}
+		let total = 0;
+		for (const name of await fsAsync.readdir(target)) {
+			total += await sizeOf(path.join(target, name));
+		}
+		return total;
+	};
+	const remove = async (target: string) => {
+		bytes += await sizeOf(target);
+		await fs.remove(target);
+		count++;
+	};
+	const licenceFileByDir = new Map<string, boolean>();
+	const hasLicenceFile = async (dir: string): Promise<boolean> => {
+		let found = licenceFileByDir.get(dir);
+		if (found === undefined) {
+			const names = await fsAsync.readdir(dir);
+			found = names.some((n) =>
+				KEEP_FILE_PREFIXES.some((prefix) => n.toLowerCase().startsWith(prefix)),
+			);
+			licenceFileByDir.set(dir, found);
+		}
+		return found;
+	};
+
+	const entries = await fsAsync.readdir(nodeModules, {
+		recursive: true,
+		withFileTypes: true,
+	});
+	for (const entry of entries) {
+		if (!entry.isFile()) {
+			continue;
+		}
+		const name = entry.name.toLowerCase();
+		if (
+			!UNUSED_FILE_SUFFIXES.some((suffix) => name.endsWith(suffix)) ||
+			KEEP_FILE_PREFIXES.some((prefix) => name.startsWith(prefix))
+		) {
+			continue;
+		}
+		if (
+			name.startsWith(README_PREFIX) &&
+			!(await hasLicenceFile(entry.parentPath))
+		) {
+			continue;
+		}
+		await remove(path.join(entry.parentPath, entry.name));
+	}
+
+	for (const localeDir of new GlobSync('node_modules/**/date-fns/locale')
+		.found) {
+		for (const name of await fsAsync.readdir(localeDir)) {
+			if (!DATE_FNS_LOCALES_KEPT.some((kept) => name.startsWith(kept))) {
+				await remove(path.join(localeDir, name));
+			}
+		}
+	}
+
+	console.log(
+		`Removed ${count} unused files and folders (${(bytes / 1e6).toFixed(1)} MB)`,
+	);
+}
+
 export async function signFilesForNotarization() {
 	console.log('Signing files for notarization');
 	// If signFilesForNotarization is called on the test CI environment (which will not set CSC_LINK)
