@@ -21,6 +21,7 @@ import {
 	buildOclifInstaller,
 	buildStandalone,
 	catchUncommitted,
+	pruneSentryBundlerPlugins,
 	signFilesForNotarization,
 	testShrinkwrap,
 } from './build-bin';
@@ -50,6 +51,7 @@ async function parse(args?: string[]) {
 	const commands: { [cmd: string]: () => void | Promise<void> } = {
 		'build:installer': buildOclifInstaller,
 		'build:standalone': buildStandalone,
+		'prune:sentry': pruneSentryBundlerPlugins,
 		'sign:binaries': signFilesForNotarization,
 		'catch-uncommitted': catchUncommitted,
 		'test-shrinkwrap': testShrinkwrap,

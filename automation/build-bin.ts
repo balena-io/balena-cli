@@ -96,6 +96,182 @@ async function pruneUnusedPrebuilds(): Promise<void> {
 	}
 }
 
+/**
+ * Find the directory of package `name` the way Node.js would when it is
+ * required from `fromDir`, without looking above `stopAt`.
+ */
+function resolvePackageDir(
+	name: string,
+	fromDir: string,
+	stopAt: string,
+): string | undefined {
+	let dir = fromDir;
+	for (;;) {
+		const candidate = path.join(dir, 'node_modules', name);
+		if (fs.existsSync(path.join(candidate, 'package.json'))) {
+			return fs.realpathSync(candidate);
+		}
+		const parent = path.dirname(dir);
+		if (dir === stopAt || parent === dir) {
+			return undefined;
+		}
+		dir = parent;
+	}
+}
+
+/**
+ * Collect the directories of every installed package reachable from
+ * `startDirs`, following dependencies, optionalDependencies and
+ * peerDependencies. The edge `skipEdge.from -> skipEdge.to` is not followed.
+ */
+function collectReachable(
+	startDirs: string[],
+	stopAt: string,
+	skipEdge?: { from: string; to: string },
+): Set<string> {
+	const seen = new Set<string>();
+	const stack = [...startDirs];
+	while (stack.length > 0) {
+		const dir = stack.pop()!;
+		if (seen.has(dir)) {
+			continue;
+		}
+		seen.add(dir);
+		const pkg = fs.readJsonSync(path.join(dir, 'package.json'));
+		const names = Object.keys({
+			...pkg.dependencies,
+			...pkg.optionalDependencies,
+			...pkg.peerDependencies,
+		});
+		for (const name of names) {
+			const depDir = resolvePackageDir(name, dir, stopAt);
+			if (depDir && !(dir === skipEdge?.from && depDir === skipEdge.to)) {
+				stack.push(depDir);
+			}
+		}
+	}
+	return seen;
+}
+
+/**
+ * Remove the commands that the package in `pkgDir` installed into the
+ * `node_modules/.bin` folder next to it: a link on Linux and macOS, and
+ * `.cmd` and `.ps1` wrappers on Windows. Left in place, a link to a removed
+ * package is broken and makes oclif fail when it copies the workspace.
+ */
+async function removePackageBins(pkgDir: string): Promise<void> {
+	const pkg = fs.readJsonSync(path.join(pkgDir, 'package.json'));
+	const names =
+		typeof pkg.bin === 'string'
+			? [pkg.name.split('/').pop()]
+			: Object.keys(pkg.bin ?? {});
+	const marker = `${path.sep}node_modules${path.sep}`;
+	const binDir = path.join(
+		pkgDir.slice(0, pkgDir.lastIndexOf(marker)),
+		'node_modules',
+		'.bin',
+	);
+	for (const name of names) {
+		for (const file of [name, `${name}.cmd`, `${name}.ps1`]) {
+			const target = path.join(binDir, file);
+			if (fs.existsSync(target) || isSymlink(target)) {
+				console.log('Removing', target);
+				await fs.remove(target);
+			}
+		}
+	}
+}
+
+function isSymlink(file: string): boolean {
+	try {
+		return fs.lstatSync(file).isSymbolicLink();
+	} catch {
+		return false;
+	}
+}
+
+/** List symbolic links under `dir` whose target does not exist. */
+async function findBrokenLinks(dir: string): Promise<string[]> {
+	const entries = await fsAsync.readdir(dir, {
+		recursive: true,
+		withFileTypes: true,
+	});
+	return entries
+		.filter((entry) => entry.isSymbolicLink())
+		.map((entry) => path.join(entry.parentPath, entry.name))
+		.filter((link) => !fs.existsSync(link));
+}
+
+/**
+ * Remove `@sentry/bundler-plugins` and the packages only it uses (the
+ * `sentry` CLI package, `oxc-parser` and its native binding, etc., about
+ * 32 MB) from the standalone package.
+ *
+ * `@sentry/node` v11 lists it as a dependency, but only its `./vite`,
+ * `./rollup`, `./webpack` and `./esbuild` entry points use it; the CLI only
+ * loads the main entry. Sentry plans to make it an optional peer dependency
+ * in v12, after which this step can be deleted:
+ * https://github.com/getsentry/sentry-javascript/issues/24849
+ *
+ * Runs in the oclif workspace (current directory), via the `pretarball`
+ * script. Only packages reachable from `@sentry/bundler-plugins` and from
+ * nothing else are removed. The build fails if `@sentry/node` cannot be
+ * loaded afterwards.
+ */
+export async function pruneSentryBundlerPlugins(): Promise<void> {
+	const root = fs.realpathSync(process.cwd());
+	const sentryNode = resolvePackageDir('@sentry/node', root, root);
+	const bundlerPlugins =
+		sentryNode &&
+		resolvePackageDir('@sentry/bundler-plugins', sentryNode, root);
+	if (!sentryNode || !bundlerPlugins) {
+		console.log('@sentry/bundler-plugins not installed; nothing to prune');
+		return;
+	}
+
+	const rootPkg = fs.readJsonSync(path.join(root, 'package.json'));
+	const rootDeps = Object.keys({
+		...rootPkg.dependencies,
+		...rootPkg.optionalDependencies,
+	})
+		.map((name) => resolvePackageDir(name, root, root))
+		.filter((dir): dir is string => dir != null);
+
+	const stillNeeded = collectReachable(rootDeps, root, {
+		from: sentryNode,
+		to: bundlerPlugins,
+	});
+	const candidates = collectReachable([bundlerPlugins], root);
+	const toRemove = [...candidates].filter((dir) => !stillNeeded.has(dir));
+
+	if (!toRemove.includes(bundlerPlugins)) {
+		console.log(
+			'@sentry/bundler-plugins is used by another package; not pruning it',
+		);
+		return;
+	}
+	for (const dir of toRemove) {
+		await removePackageBins(dir);
+	}
+	for (const dir of toRemove) {
+		console.log('Removing', path.relative(root, dir));
+		await fs.remove(dir);
+	}
+	const brokenLinks = await findBrokenLinks(path.join(root, 'node_modules'));
+	if (brokenLinks.length > 0) {
+		throw new Error(
+			`Pruning left broken links that would break packaging:\n${brokenLinks.join('\n')}`,
+		);
+	}
+
+	// Fail the build if a future @sentry/node starts loading the removed
+	// packages from its main entry point.
+	await execFileAsync(process.execPath, ['-e', "require('@sentry/node')"], {
+		cwd: root,
+	});
+	console.log(`Removed ${toRemove.length} packages; @sentry/node still loads`);
+}
+
 export async function signFilesForNotarization() {
 	console.log('Signing files for notarization');
 	// If signFilesForNotarization is called on the test CI environment (which will not set CSC_LINK)
