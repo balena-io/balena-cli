@@ -15,8 +15,6 @@
     "build/",
     "doc/",
     "src/",
-    "patches/",
-    "!patches/**/**.dev.patch",
     "*.md",
     "npm-shrinkwrap.json",
     "oclif.manifest.json"
@@ -25,7 +23,6 @@
     "balena": "./bin/run.js"
   },
   "scripts": {
-    "postinstall": "node patches/apply-patches.js",
     "prebuild": "rimraf build/ build-bin/",
     "pretarball": "ts-node --transpile-only ../../automation/run.ts sign:binaries",
     "build": "npm run build:src && npm run catch-uncommitted",
@@ -56,7 +53,7 @@
     "lint-tsconfig": "balena-lint -e ts -e js -t tsconfig.dev.json --fix automation/ src/ tests/ typings/",
     "lint-other": "balena-lint -e ts -e js --fix bin/run.js bin/dev.js .mocharc.js .mocharc-standalone.js",
     "update": "ts-node --transpile-only ./automation/update-module.ts",
-    "prepare": "echo {} > bin/.fast-boot.json && husky",
+    "prepare": "node patches/apply-patches.js && echo {} > bin/.fast-boot.json && husky",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
