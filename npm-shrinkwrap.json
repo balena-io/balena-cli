@@ -3187,9 +3187,9 @@
       }
     },
     "node_modules/@inquirer/external-editor/node_modules/chardet": {
-      "version": "2.2.2",
-      "resolved": "https://registry.npmjs.org/chardet/-/chardet-2.2.2.tgz",
-      "integrity": "sha512-ILYW2ZVr90VO4vzm8H1/0lz3fR/gx3qzqa2lWLox/cCjbEppuNlhxay1E28O/QgB+yRmk+0UbagDRj8s3AkDLQ==",
+      "version": "2.2.3",
+      "resolved": "https://registry.npmjs.org/chardet/-/chardet-2.2.3.tgz",
+      "integrity": "sha512-UB6D/2JZKb4nm80yAIxutimuzzAVbujZSxxjMHhNI3OlLItLAfbiBat/ueMage7BPXDeif9GEf36B5XJaULCrg==",
       "license": "MIT"
     },
     "node_modules/@inquirer/external-editor/node_modules/iconv-lite": {
