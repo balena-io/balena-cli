@@ -1,6 +1,6 @@
 {
   "name": "balena-cli",
-  "version": "26.3.6",
+  "version": "26.3.7",
   "description": "The official balena Command Line Interface",
   "main": "./build/app.js",
   "homepage": "https://github.com/balena-io/balena-cli",
@@ -252,6 +252,6 @@
     }
   },
   "versionist": {
-    "publishedAt": "2026-12-29T17:37:42.512Z"
+    "publishedAt": "2026-12-29T22:33:32.739Z"
   }
 }

@@ -1,4 +1,43 @@
 - commits:
+    - subject: Patch packages in `prepare` instead of `postinstall`
+      hash: 0589ce876ca49944715b300bdf7b61bc9e304a30
+      body: |
+        npm does not run `prepare` when the CLI is installed from the registry,
+        so end users no longer run the patch step.
+
+        `patches/apply-patches.js` is still published: `oclif pack` runs
+        `npm install --production` in its workspace, which runs `prepare` there.
+        In that production install patch-package is missing, so the script skips
+        patching.
+
+        This only works while every patch is for a devDependency (`.dev.patch`).
+        The script now fails the install, with instructions, if a patch for a
+        production dependency is added.
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+    - subject: Skip patching of dev dependencies for end users
+      hash: c8abbb25c7262d70c92439b42bc2380d7f443a5a
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+    - subject: Move `patch-package` to devDependencies
+      hash: 1c654e389f4df6012b3692a98a9333ff1b4db371
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+  version: 26.3.7
+  title: ""
+  date: 2026-12-29T22:33:31.712Z
+- commits:
     - subject: Update glob to v9
       hash: 88041b5c37ebae95a515dcf7b02ec1ad3c3b55c8
       body: ""
