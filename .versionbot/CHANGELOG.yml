@@ -1,4 +1,16 @@
 - commits:
+    - subject: Update glob to v9
+      hash: 88041b5c37ebae95a515dcf7b02ec1ad3c3b55c8
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+  version: 26.3.6
+  title: ""
+  date: 2026-12-29T17:37:41.854Z
+- commits:
     - subject: Update dependency jwt-decode to v4
       hash: d1afced360f2e3b0745d01d02220e2bd192f421f
       body: |
