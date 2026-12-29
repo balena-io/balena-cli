@@ -7,7 +7,6 @@
     "": {
       "name": "balena-cli",
       "version": "26.3.6",
-      "hasInstallScript": true,
       "license": "Apache-2.0",
       "dependencies": {
         "@balena/compose": "^9.2.2",
@@ -526,9 +525,9 @@
       }
     },
     "node_modules/@aws-sdk/client-cloudfront/node_modules/@aws-sdk/token-providers": {
-      "version": "3.1193.0",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1193.0.tgz",
-      "integrity": "sha512-xjuJcr0OiV1GXtFFLB595VEYqtyFGwU/oSfJVXyKYYGRZd3rpnw+yj5NOl6JdfJFq0eOvPu3TdDnzC75Qn3L8w==",
+      "version": "3.1197.0",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1197.0.tgz",
+      "integrity": "sha512-EpY4tCwWVPuP5f+w25TsKDt6UvewB/1PBbhb3KJp2+euNXkbW6OvcpBvwZfO5KYJnp5nYX4yc7u6oMCg+LsoZA==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
@@ -788,9 +787,9 @@
       }
     },
     "node_modules/@aws-sdk/client-s3/node_modules/@aws-sdk/token-providers": {
-      "version": "3.1193.0",
-      "resolved": "https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1193.0.tgz",
-      "integrity": "sha512-xjuJcr0OiV1GXtFFLB595VEYqtyFGwU/oSfJVXyKYYGRZd3rpnw+yj5NOl6JdfJFq0eOvPu3TdDnzC75Qn3L8w==",
+      "version": "3.1197.0",
+      "resolved": "https://registry.npmjs.org/@aws-sdk/token-providers/-/token-providers-3.1197.0.tgz",
+      "integrity": "sha512-EpY4tCwWVPuP5f+w25TsKDt6UvewB/1PBbhb3KJp2+euNXkbW6OvcpBvwZfO5KYJnp5nYX4yc7u6oMCg+LsoZA==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
@@ -2056,9 +2055,9 @@
       }
     },
     "node_modules/@balena/lint/node_modules/lru-cache": {
-      "version": "11.6.0",
-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz",
-      "integrity": "sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==",
+      "version": "11.6.8",
+      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.8.tgz",
+      "integrity": "sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==",
       "dev": true,
       "license": "BlueOak-1.0.0",
       "engines": {
@@ -3188,9 +3187,9 @@
       }
     },
     "node_modules/@inquirer/external-editor/node_modules/chardet": {
-      "version": "2.2.0",
-      "resolved": "https://registry.npmjs.org/chardet/-/chardet-2.2.0.tgz",
-      "integrity": "sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==",
+      "version": "2.2.2",
+      "resolved": "https://registry.npmjs.org/chardet/-/chardet-2.2.2.tgz",
+      "integrity": "sha512-ILYW2ZVr90VO4vzm8H1/0lz3fR/gx3qzqa2lWLox/cCjbEppuNlhxay1E28O/QgB+yRmk+0UbagDRj8s3AkDLQ==",
       "license": "MIT"
     },
     "node_modules/@inquirer/external-editor/node_modules/iconv-lite": {
@@ -3916,9 +3915,9 @@
       }
     },
     "node_modules/@isaacs/nonrecursive-glob-match": {
-      "version": "1.1.9",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.9.tgz",
-      "integrity": "sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==",
+      "version": "1.1.13",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
+      "integrity": "sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==",
       "license": "BlueOak-1.0.0"
     },
     "node_modules/@jridgewell/gen-mapping": {
@@ -4087,13 +4086,13 @@
       }
     },
     "node_modules/@oclif/core/node_modules/minimatch": {
-      "version": "11.0.18",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.18.tgz",
-      "integrity": "sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==",
+      "version": "11.0.27",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.27.tgz",
+      "integrity": "sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==",
       "license": "BlueOak-1.0.0",
       "dependencies": {
-        "@isaacs/nonrecursive-glob-match": "^1.1.8",
-        "brace-expansion": "^5.0.12"
+        "@isaacs/nonrecursive-glob-match": "^1.1.13",
+        "brace-expansion": "^5.1.6"
       },
       "engines": {
         "node": "20 || >=22"
@@ -5278,22 +5277,22 @@
       }
     },
     "node_modules/@sentry/bundler-plugins/node_modules/lru-cache": {
-      "version": "11.6.0",
-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz",
-      "integrity": "sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==",
+      "version": "11.6.8",
+      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.8.tgz",
+      "integrity": "sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==",
       "license": "BlueOak-1.0.0",
       "engines": {
         "node": "20 || >=22"
       }
     },
     "node_modules/@sentry/bundler-plugins/node_modules/minimatch": {
-      "version": "11.0.18",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.18.tgz",
-      "integrity": "sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==",
+      "version": "11.0.27",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.27.tgz",
+      "integrity": "sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==",
       "license": "BlueOak-1.0.0",
       "dependencies": {
-        "@isaacs/nonrecursive-glob-match": "^1.1.8",
-        "brace-expansion": "^5.0.12"
+        "@isaacs/nonrecursive-glob-match": "^1.1.13",
+        "brace-expansion": "^5.1.6"
       },
       "engines": {
         "node": "20 || >=22"
@@ -7923,9 +7922,9 @@
       }
     },
     "node_modules/balena-semver": {
-      "version": "4.1.25",
-      "resolved": "https://registry.npmjs.org/balena-semver/-/balena-semver-4.1.25.tgz",
-      "integrity": "sha512-vFhMUPLSTXuwOcZjIuGRwo5a4G7aSogXSQo0z0sPAlUk4MrD44qwewnwl3WnVsDa9/rpbSeK0sMWupgnQlanVw==",
+      "version": "4.1.26",
+      "resolved": "https://registry.npmjs.org/balena-semver/-/balena-semver-4.1.26.tgz",
+      "integrity": "sha512-qpanxsLv3M8nAOPtB5XfMJTPSuW9WQzlKb3ardo9CChMoINJXnQMfhQv8UHuas7vwNT+NkZeNzENc0jfIexSIw==",
       "license": "Apache-2.0",
       "dependencies": {
         "@types/memoizee": "^0.4.12",
@@ -12502,9 +12501,9 @@
       }
     },
     "node_modules/globals": {
-      "version": "17.15.0",
-      "resolved": "https://registry.npmjs.org/globals/-/globals-17.15.0.tgz",
-      "integrity": "sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==",
+      "version": "17.15.1",
+      "resolved": "https://registry.npmjs.org/globals/-/globals-17.15.1.tgz",
+      "integrity": "sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==",
       "dev": true,
       "license": "MIT",
       "engines": {
@@ -17972,9 +17971,9 @@
       }
     },
     "node_modules/pinejs-client-core/node_modules/@balena/abstract-sql-compiler": {
-      "version": "11.3.57",
-      "resolved": "https://registry.npmjs.org/@balena/abstract-sql-compiler/-/abstract-sql-compiler-11.3.57.tgz",
-      "integrity": "sha512-oS8czVqSUUAVnvSLSOYBGe9Vr1PrHc+4wY19EKcunVF7ANlrhtAoVnMVbnaGukiLIQuD00Y91Rz4twCJOUqcZQ==",
+      "version": "11.3.58",
+      "resolved": "https://registry.npmjs.org/@balena/abstract-sql-compiler/-/abstract-sql-compiler-11.3.58.tgz",
+      "integrity": "sha512-g/a+ZiaWhWZAAy8DnUioQJxXA4TuaiyrWavuy/QGymODN94rbuvOEUYiAPng3zKskNLT1CStMw9kjL67y2QHhw==",
       "engines": {
         "node": ">=20.14.0",
         "npm": ">=10.7.0"
@@ -17984,9 +17983,9 @@
       }
     },
     "node_modules/pinejs-client-core/node_modules/@balena/abstract-sql-to-typescript": {
-      "version": "6.1.40",
-      "resolved": "https://registry.npmjs.org/@balena/abstract-sql-to-typescript/-/abstract-sql-to-typescript-6.1.40.tgz",
-      "integrity": "sha512-A/olxSu4IYvt1/SHdL6doMnhhCyRJAwOmi/ufJTZcyMmEXSY6iCFaXYFJfcYDcMVaXZOiAOx86PE/ruisc/fCA==",
+      "version": "6.2.0",
+      "resolved": "https://registry.npmjs.org/@balena/abstract-sql-to-typescript/-/abstract-sql-to-typescript-6.2.0.tgz",
+      "integrity": "sha512-0vKcnN20ajKZomU/sHuxJvCUEfG/2RTwC7VddtW7iIzsOowrnp4YGv0LSU8f9OsDuGh+wc9bfKKqYViwxLiySA==",
       "dependencies": {
         "@balena/abstract-sql-compiler": "^11.2.0",
         "@balena/odata-to-abstract-sql": "^10.0.0",
@@ -18002,9 +18001,9 @@
       }
     },
     "node_modules/pinejs-client-core/node_modules/@balena/odata-to-abstract-sql": {
-      "version": "10.0.53",
-      "resolved": "https://registry.npmjs.org/@balena/odata-to-abstract-sql/-/odata-to-abstract-sql-10.0.53.tgz",
-      "integrity": "sha512-YLYfWh0fEFfF0FreFxgKdzsB7MHCDNsDDHsKMd7Ac7PVylyose4lBpPXdkDHsX5824YerVP7qehneLFHQjE7Ag==",
+      "version": "10.0.54",
+      "resolved": "https://registry.npmjs.org/@balena/odata-to-abstract-sql/-/odata-to-abstract-sql-10.0.54.tgz",
+      "integrity": "sha512-FEGionjylkAuDLqvkbPYOiepRBu1zuwC0Nwdx81maMHEU6gfKNSgEIW1lMSqQl411g/Mo+cWwT7UTHARED+2xQ==",
       "license": "BSD",
       "dependencies": {
         "@balena/abstract-sql-compiler": "^11.2.0",
@@ -19008,9 +19007,9 @@
       }
     },
     "node_modules/resin-cli-visuals/node_modules/ansis": {
-      "version": "4.6.0",
-      "resolved": "https://registry.npmjs.org/ansis/-/ansis-4.6.0.tgz",
-      "integrity": "sha512-wz6SzXjMHELF8Q0dvMj3HKSRvnOxFwE91kH2BSgAf3ogDujfsjCdwUAsMfKtFonIIH8zSJHJXjeeDeyBkUP5ZQ==",
+      "version": "4.6.1",
+      "resolved": "https://registry.npmjs.org/ansis/-/ansis-4.6.1.tgz",
+      "integrity": "sha512-9t65sqMkQmFgnUfOoohPxiS5Smax/Gl/u4QvNCupaKrjsy4w9Xx7/UIiSSePlFsLfYZgjkjOYFcCmXl3+1ReBg==",
       "license": "ISC",
       "engines": {
         "node": ">=14"
@@ -19142,9 +19141,9 @@
       }
     },
     "node_modules/resin-doodles/node_modules/ansis": {
-      "version": "4.6.0",
-      "resolved": "https://registry.npmjs.org/ansis/-/ansis-4.6.0.tgz",
-      "integrity": "sha512-wz6SzXjMHELF8Q0dvMj3HKSRvnOxFwE91kH2BSgAf3ogDujfsjCdwUAsMfKtFonIIH8zSJHJXjeeDeyBkUP5ZQ==",
+      "version": "4.6.1",
+      "resolved": "https://registry.npmjs.org/ansis/-/ansis-4.6.1.tgz",
+      "integrity": "sha512-9t65sqMkQmFgnUfOoohPxiS5Smax/Gl/u4QvNCupaKrjsy4w9Xx7/UIiSSePlFsLfYZgjkjOYFcCmXl3+1ReBg==",
       "license": "ISC",
       "engines": {
         "node": ">=14"
