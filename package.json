@@ -203,7 +203,7 @@
     "fast-boot2": "^1.1.4",
     "fast-levenshtein": "^3.0.0",
     "filenamify": "^4.3.0",
-    "glob": "^13.0.7",
+    "glob": "^14.0.9",
     "global-agent": "^4.0.0",
     "got": "^11.8.3",
     "humanize": "0.0.9",
