@@ -782,6 +782,7 @@ Examples:
 	$ balena config write ntpServers "0.resinio.pool.ntp.org 1.resinio.pool.ntp.org"
 	$ balena config write --drive /dev/disk2 hostname custom-hostname
 	$ balena config write --drive balena.img os.network.connectivity.interval 300
+	$ balena config write --drive balena.img --json os.sshKeys '["ssh-rsa AAAAB3..."]'
 
 ### Arguments
 
@@ -798,6 +799,10 @@ the value of the config parameter to write
 #### -d, --drive DRIVE
 
 path to OS image file (e.g. balena.img) or block device (e.g. /dev/disk2)
+
+#### --json
+
+parse the value argument as JSON instead of a literal string
 
 # Deploy
 
