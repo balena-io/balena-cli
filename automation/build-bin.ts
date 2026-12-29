@@ -25,7 +25,7 @@ import * as path from 'path';
 import { promisify } from 'util';
 import { notarize } from '@electron/notarize';
 
-import { GlobSync } from 'glob';
+import { globSync } from 'glob';
 
 import { loadPackageJson, ROOT, whichSpawn } from './utils';
 
@@ -83,14 +83,13 @@ async function pruneUnusedPrebuilds(): Promise<void> {
 	console.log('Pruning unused prebuild directories...');
 
 	// Remove all prebuilds/ under bare-* packages (unused on Node.js)
-	for (const dir of new GlobSync('node_modules/**/bare-*/prebuilds').found) {
+	for (const dir of globSync('node_modules/**/bare-*/prebuilds')) {
 		console.log('Removing bare-* prebuilds:', dir);
 		await fs.remove(dir);
 	}
 
 	// Remove ios-* and android-* prebuild directories (irrelevant platforms)
-	for (const dir of new GlobSync('node_modules/**/prebuilds/{ios-*,android-*}')
-		.found) {
+	for (const dir of globSync('node_modules/**/prebuilds/{ios-*,android-*}')) {
 		console.log('Removing mobile prebuilds:', dir);
 		await fs.remove(dir);
 	}

@@ -47,12 +47,13 @@ export async function umount(device: string): Promise<void> {
 		cmd.push('/usr/sbin/diskutil', 'unmountDisk', 'force', device);
 	} else {
 		// Linux
-		const glob = promisify(await import('glob'));
+		const { glob } = await import('glob');
 		// '?*' expands a base device path like '/dev/sdb' to an array of paths
 		// like '/dev/sdb1', '/dev/sdb2', ..., '/dev/sdb11', ... (partitions)
 		// that exist for balenaOS images and are needed as arguments to 'umount'
-		// on Linux (otherwise, umount produces an error "/dev/sdb: not mounted")
-		const devices = await glob(`${device}?*`, { nodir: true, nonull: true });
+		// on Linux (otherwise, umount produces an error "/dev/sdb: not mounted").
+		// If there are no partitions, `devices` is empty and umount is not run.
+		const devices = await glob(`${device}?*`, { nodir: true });
 		cmd.push(await whichBin('umount'), ...devices);
 	}
 	if (cmd.length > 1) {
