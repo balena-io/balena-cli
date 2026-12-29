@@ -15,7 +15,8 @@
  * limitations under the License.
  */
 
-import { Args, Command } from '@oclif/core';
+import { Args, Command, Flags } from '@oclif/core';
+import { ExpectedError } from '../../errors';
 import * as cf from '../../utils/common-flags';
 import { getVisuals, stripIndent } from '../../utils/lazy';
 
@@ -34,6 +35,7 @@ export default class ConfigWriteCmd extends Command {
 		'$ balena config write ntpServers "0.resinio.pool.ntp.org 1.resinio.pool.ntp.org"',
 		'$ balena config write --drive /dev/disk2 hostname custom-hostname',
 		'$ balena config write --drive balena.img os.network.connectivity.interval 300',
+		`$ balena config write --drive balena.img --json os.sshKeys '["ssh-rsa AAAAB3..."]'`,
 	];
 
 	public static args = {
@@ -49,6 +51,11 @@ export default class ConfigWriteCmd extends Command {
 
 	public static flags = {
 		drive: cf.driveOrImg(),
+		json: Flags.boolean({
+			description:
+				'parse the value argument as JSON instead of a literal string',
+			default: false,
+		}),
 	};
 
 	public static root = true;
@@ -56,6 +63,7 @@ export default class ConfigWriteCmd extends Command {
 
 	public async run() {
 		const { args: params, flags: options } = await this.parse(ConfigWriteCmd);
+		const value = ConfigWriteCmd.parseValue(params.value, options.json);
 
 		const { denyMount, safeUmount } = await import('../../utils/umount');
 
@@ -68,7 +76,7 @@ export default class ConfigWriteCmd extends Command {
 		const configJSON = await config.read(drive);
 
 		console.info(`Setting ${params.key} to ${params.value}`);
-		await ConfigWriteCmd.updateConfigJson(configJSON, params.key, params.value);
+		await ConfigWriteCmd.updateConfigJson(configJSON, params.key, value);
 
 		await denyMount(drive, async () => {
 			await safeUmount(drive);
@@ -83,11 +91,23 @@ export default class ConfigWriteCmd extends Command {
 		console.info('Done');
 	}
 
+	static parseValue(rawValue: string, parseAsJson = false): unknown {
+		if (!parseAsJson) {
+			return rawValue;
+		}
+		try {
+			return JSON.parse(rawValue);
+		} catch (err) {
+			const message = err instanceof Error ? err.message : String(err);
+			throw new ExpectedError(`Invalid JSON value "${rawValue}": ${message}`);
+		}
+	}
+
 	/** Call Lodash's _.setWith(). Moved here for ease of testing. */
 	static async updateConfigJson(
 		configJSON: object,
 		key: string,
-		value: string,
+		value: unknown,
 	) {
 		const _ = await import('lodash');
 		// note: _.setWith() is needed instead of _.set() because, given a key
