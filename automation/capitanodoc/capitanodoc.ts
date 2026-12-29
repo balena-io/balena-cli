@@ -73,12 +73,11 @@ const commandHeadings: { [key: string]: string } = {
 };
 
 // Fetch all available commands
-// (glob v9+ no longer sorts results and returns '\'-separated paths on Windows)
+// (glob v9+ no longer sorts results; `posix` keeps '/' separators on Windows)
 const allCommandsPaths = globSync('build/commands/**/*.js', {
 	ignore: 'build/commands/internal/**',
-})
-	.map((commandPath) => commandPath.replace(/\\/g, '/'))
-	.sort();
+	posix: true,
+}).sort();
 
 // Throw error if any commands found outside of command directories
 const illegalCommandPaths = allCommandsPaths.filter((commandPath: string) =>
