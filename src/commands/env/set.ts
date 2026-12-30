@@ -98,6 +98,14 @@ export default class EnvSetCmd extends Command {
 		service: cf.service(),
 	};
 
+	// @oclif/core (5.1.12) sets `this.argv` in the Command constructor and
+	// its `_run()` awaits `init()` before `run()`, so argv can be rewritten
+	// here and `this.parse()` in `run()` will see the rewritten argv.
+	protected override async init(): Promise<void> {
+		await super.init();
+		this.argv = treatHyphenLeadingValueAsPositional(this.argv);
+	}
+
 	public async run() {
 		const { args: params, flags: options } = await this.parse(EnvSetCmd);
 		const cmd = this;
@@ -178,6 +186,199 @@ export default class EnvSetCmd extends Command {
 			}
 		}
 	}
+}
+
+/**
+ * How many argv tokens a known flag consumes (the flag token plus,
+ * for string flags given in space-separated form, its value), or
+ * `null` if `token` is not a known flag of this command. Handles the
+ * long/short aliases of --fleet/-f, --device/-d, --quiet/-q,
+ * --service/-s and the help flags --help/-h, in both space-separated
+ * (`--device X`, `-d X`) and attached (`--device=X`, `-dX`, `-d=X`)
+ * forms.
+ *
+ * Short tokens are classified as a cluster: boolean shorts `q`/`h`
+ * are consumed one character at a time and the cluster continues
+ * (`-qh`, `-qs`); a value short `f`/`d`/`s` ends the cluster -- if
+ * it is the last character the next token is its value (`-qs`
+ * consumes the following token as the --service value), otherwise
+ * the rest of the token is its attached value (`-qdUUID`, `-dUUID`).
+ * Consequently `-foo` is already resolved as the known flag `-f`
+ * with attached value `oo`, so such tokens are never treated as a
+ * hyphen-leading value (a known limitation; use `--` for a value
+ * like `-foo`). A cluster containing any other character (e.g.
+ * `-hello`, where `e` is unknown) is not a known flag.
+ */
+function knownFlagTokenCount(token: string): number | null {
+	if (token.startsWith('--') && token.length > 2) {
+		const eq = token.indexOf('=');
+		const name = eq === -1 ? token.slice(2) : token.slice(2, eq);
+		if (['fleet', 'device', 'service'].includes(name)) {
+			return eq === -1 ? 2 : 1;
+		}
+		if (['quiet', 'help'].includes(name)) {
+			return 1;
+		}
+		return null;
+	}
+	if (token.startsWith('-') && !token.startsWith('--') && token.length > 1) {
+		for (let idx = 1; idx < token.length; idx++) {
+			const char = token[idx];
+			if (char === 'q' || char === 'h') {
+				continue;
+			}
+			if (char === 'f' || char === 'd' || char === 's') {
+				return idx === token.length - 1 ? 2 : 1;
+			}
+			return null;
+		}
+		return 1;
+	}
+	return null;
+}
+
+/**
+ * True if `token` attaches a `=value` to a boolean flag: a long
+ * `--quiet=false` / `--help=x`, or a short/cluster token made only
+ * of boolean shorts followed by `=`, e.g. `-q=false`, `-h=x`,
+ * `-qh=x`. (A value flag such as `--service=main` or `-qs=main`,
+ * whose pre-`=` part is not boolean-only, does not match.)
+ */
+function isBooleanFlagWithEquals(token: string): boolean {
+	if (token.startsWith('--') && token.length > 2) {
+		const eq = token.indexOf('=');
+		if (eq === -1) {
+			return false;
+		}
+		const name = token.slice(2, eq);
+		return ['quiet', 'help'].includes(name);
+	}
+	if (token.startsWith('-') && !token.startsWith('--') && token.length > 1) {
+		const eq = token.indexOf('=');
+		if (eq <= 1) {
+			return false;
+		}
+		return [...token.slice(1, eq)].every(
+			(char) => char === 'q' || char === 'h',
+		);
+	}
+	return false;
+}
+
+/**
+ * The @oclif/core parser treats any hyphen-leading token it does not
+ * recognise as a nonexistent flag, so a value such as `-hello` in
+ * `env set TEST -hello --device UUID` fails with
+ * `Nonexistent flag: -hello` before it can be taken as the VALUE arg.
+ *
+ * Only an unknown *single*-dash token found in value position (after
+ * NAME, skipping over known flags and their values) is treated as
+ * the value. Unknown double-dash tokens (e.g. a typo like `--quie`)
+ * are deliberately NOT treated as values, so they keep producing
+ * the usual `Nonexistent flag` error; a double-dash-leading value
+ * such as `--hello` must be passed after an explicit `--` separator.
+ * Known flags keep their flag meaning in value position, so e.g.
+ * `--quiet` cannot be a bare value either -- use `--` for that.
+ *
+ * Rewriting: merely inserting `--` before the value would turn
+ * trailing flags into positional args, and merely moving the value
+ * to the end of argv would break positional order (a later bare
+ * token such as EXTRA would be taken as the value). Instead, the
+ * tokens after the value are split into flag groups (a known flag
+ * plus its value token, when it takes one) and other tokens. The
+ * rewritten argv is: the tokens before the value, then all flag
+ * groups, then `--`, then the hyphen-leading value, then the other
+ * tokens. If an unknown hyphen-leading token appears in the tokens
+ * after the value, argv is left unchanged rather than silently
+ * changing its meaning.
+ *
+ * Other cases where rewriting could change the meaning also leave
+ * argv unchanged: a `--` token anywhere in the tokens after the
+ * value (tokens after the user's own separator must not become
+ * flags, nor be dropped); a value flag at the very end of argv
+ * with no following token (e.g. a trailing `--service` -- the
+ * inserted `--` must not be consumed as its value, so its usual
+ * "expects a value" error is preserved); and a `=value` attached
+ * to a boolean flag anywhere in argv (`--quiet=false`, `--help=x`,
+ * `-q=false` -- @oclif/core may also turn such a value into a
+ * positional arg, and reordering could shadow the real value).
+ *
+ * A `--` found before the value token is the user's own separator
+ * and argv is left untouched. Normal values, empty-string values
+ * and a missing value (env-var fallback in `run()`) are likewise
+ * left untouched.
+ */
+function treatHyphenLeadingValueAsPositional(argv: string[]): string[] {
+	// A `=value` on a boolean flag: leave argv alone (see above).
+	if (argv.some(isBooleanFlagWithEquals)) {
+		return argv;
+	}
+	let seenName = false;
+	for (let i = 0; i < argv.length; ) {
+		const token = argv[i];
+		if (token === '--') {
+			// User's own separator before the value: leave argv alone.
+			return argv;
+		}
+		const flagTokenCount = knownFlagTokenCount(token);
+		if (flagTokenCount != null) {
+			i += flagTokenCount;
+			continue;
+		}
+		if (token.startsWith('-') && token.length > 1) {
+			if (!seenName || token.startsWith('--')) {
+				// Unknown hyphen-leading token before NAME, or an unknown
+				// double-dash token (only single-dash tokens may be
+				// values): leave argv unchanged so the parser reports
+				// it as before.
+				return argv;
+			}
+			// A `--` in the tail, or a trailing value flag with no
+			// following token, anywhere after the value: leave argv
+			// unchanged (see above).
+			if (argv.slice(i + 1).includes('--')) {
+				return argv;
+			}
+			const flagTokens: string[] = [];
+			const otherTokens: string[] = [];
+			for (let j = i + 1; j < argv.length; j++) {
+				const tailToken = argv[j];
+				const tailFlagTokenCount = knownFlagTokenCount(tailToken);
+				if (tailFlagTokenCount != null) {
+					if (tailFlagTokenCount === 2) {
+						if (j + 1 >= argv.length) {
+							// Trailing `--service` (or `-f`/`-d`/`-s`
+							// cluster) with no value: leave argv
+							// unchanged so the inserted `--` is not
+							// consumed as its value and the usual
+							// "expects a value" error is preserved.
+							return argv;
+						}
+						flagTokens.push(tailToken, argv[j + 1]);
+						j++;
+					} else {
+						flagTokens.push(tailToken);
+					}
+					continue;
+				}
+				if (tailToken.startsWith('-') && tailToken.length > 1) {
+					// Unknown hyphen-leading token in the tail: leave
+					// argv unchanged.
+					return argv;
+				}
+				otherTokens.push(tailToken);
+			}
+			return [...argv.slice(0, i), ...flagTokens, '--', token, ...otherTokens];
+		}
+		if (!seenName) {
+			seenName = true;
+			i++;
+			continue;
+		}
+		// A normal (possibly empty-string) value: nothing to do.
+		return argv;
+	}
+	return argv;
 }
 
 // TODO: Stop accepting application names in the next major
